@@ -594,7 +594,7 @@ fn packs_cmd(cmd: Option<PacksCmd>) -> Result<()> {
 }
 
 /// Saved passwords, or none where there is no password store: files can still be added and read.
-fn saved_passwords() -> pramanam_engine::secrets::Secrets {
+fn saved_passwords() -> pramanam_engine::unlock::Secrets {
     KeychainSecrets::new(&KeychainSecrets::default_account())
         .and_then(|k| k.load())
         .unwrap_or_else(|e| {
