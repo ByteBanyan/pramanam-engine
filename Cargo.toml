@@ -15,6 +15,8 @@ unsafe_code = "deny"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
+# Newer Rust versions flag nested `if`s that read better apart.
+collapsible_if = "allow"
 
 [workspace.dependencies]
 pramanam-engine = { path = "engine" }
