@@ -61,7 +61,8 @@ curl -sSfL -o "$TMP/download" "https://github.com/ggml-org/llama.cpp/releases/do
 echo "$SHA256  $TMP/download" | sha256 >/dev/null
 mkdir "$TMP/files"
 case "$ASSET" in
-  *.zip) unzip -q "$TMP/download" -d "$TMP/files" ;;
+  # Git Bash has no unzip; Windows' own tar opens zip files.
+  *.zip) "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf "$(cygpath -w "$TMP/download")" -C "$(cygpath -w "$TMP/files")" ;;
   *) tar -xzf "$TMP/download" -C "$TMP/files" ;;
 esac
 SERVER="$(find "$TMP/files" -type f \( -name llama-server -o -name llama-server.exe \) | head -1)"
