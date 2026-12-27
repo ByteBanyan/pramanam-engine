@@ -1,0 +1,10 @@
+id: bank-statement
+label: Bank statement
+abstract: true
+category: banking
+any_country: true
+group: account
+table: transactions
+period_from: period.end
+fields: [opening_balance, closing_balance, total_debits, total_credits]
+view: {kind: statement}

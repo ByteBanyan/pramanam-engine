@@ -1,0 +1,14 @@
+id: payslip
+label: Payslip
+recognise:
+  about: A monthly salary slip from an employer, listing earnings and deductions.
+  words: [payslip, pay slip, salary slip, earnings, deductions, net pay, basic, hra]
+fields:
+  - {id: hra, label: House rent allowance, kind: money}
+  - {id: provident_fund, label: Provident fund (employee), kind: money}
+  - {id: professional_tax, label: Professional tax, kind: money}
+name: "{issuer} · Payslip · {period}"
+notes: >-
+  Tax deducted may be printed as "Income Tax" or "TDS". The period is the month paid for.
+  institution is the employer.
+view: {kind: payslip, headline: net_pay, whole: gross_pay, parts: [tax_deducted, provident_fund, professional_tax], rest: net_pay}

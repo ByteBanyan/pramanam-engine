@@ -1,0 +1,17 @@
+id: 1099-int
+label: Form 1099-INT
+category: banking
+group: account
+period_from: period.end
+year_by_name: true
+name: "{issuer} · 1099-INT · ••{account_last4} · {period}"
+recognise:
+  about: A bank's statement of interest paid for a calendar year.
+  words: [1099-int, 1099int, interest income statement, interest paid, form 1099 int]
+  titles: ["Form 1099-INT"]
+fields:
+  - {id: interest_income, label: Interest income (box 1), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 4), kind: money}
+  - {id: tax_exempt_interest, label: Tax-exempt interest (box 8), kind: money}
+law: [1099-int]
+view: {kind: form, headline: interest_income, whole: interest_income, parts: [federal_tax_withheld]}

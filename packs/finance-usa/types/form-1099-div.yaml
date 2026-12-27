@@ -1,0 +1,18 @@
+id: 1099-div
+label: Form 1099-DIV
+category: investments
+group: account
+period_from: period.end
+year_by_name: true
+name: "{issuer} · 1099-DIV · ••{account_last4} · {period}"
+recognise:
+  about: A payer's statement of dividends and distributions for a calendar year.
+  words: [1099-div, 1099div, dividends and distributions, ordinary dividends, qualified dividends]
+  titles: ["Form 1099-DIV"]
+fields:
+  - {id: ordinary_dividends, label: Ordinary dividends (box 1a), kind: money}
+  - {id: qualified_dividends, label: Qualified dividends (box 1b), kind: money}
+  - {id: capital_gain_distribution, label: Capital gain distribution (box 2a), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 4), kind: money}
+law: [1099-div]
+view: {kind: form, headline: ordinary_dividends, whole: ordinary_dividends, parts: [federal_tax_withheld]}

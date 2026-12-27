@@ -1,0 +1,16 @@
+id: bank-statement
+label: Bank statement
+category: banking
+group: account
+table: transactions
+period_from: period.end
+name: "{issuer} · Statement · ••{account_last4} · {period}"
+recognise:
+  about: A bank's statement of a checking or savings account, for any period.
+  words: [statement of account, account statement, checking, savings, beginning balance, ending balance, routing number]
+  titles: [Bank Statement, Bank Account Statement, Checking Account Statement, Chequing Account Statement, Savings Account Statement]
+notes: >-
+  Bank statements may show beginning and ending balances, deposits, withdrawals and interest
+  credited. Interest paid is often a credit row, not a separate certificate.
+fields:
+  - {id: account_kind, label: Account kind, kind: text}

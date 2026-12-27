@@ -1,0 +1,11 @@
+id: bill
+label: Bill or invoice
+category: bills
+any_country: true
+period_from: issued
+recognise:
+  about: An invoice, utility bill or purchase receipt.
+  words: [invoice, bill, tax invoice, gstin, amount due, receipt]
+fields: [amount]
+name: "{issuer} · Bill · {issued}"
+view: {kind: general, headline: amount}

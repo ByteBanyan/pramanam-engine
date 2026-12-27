@@ -1,0 +1,8 @@
+- id: rrsp-limit
+  title: RRSP dollar limit (annual maximum)
+  law: rrsp
+  status: reviewed 2026-12-21
+  values:
+    - {from: 2024-01-01, until: 2024-12-31, amount: "31560"}
+    - {from: 2025-01-01, until: 2025-12-31, amount: "32490"}
+    - {from: 2026-01-01, until: 2026-12-31, amount: "33810"}

@@ -1,0 +1,10 @@
+id: tax-challan
+label: Tax payment challan
+category: taxes-paid
+period_from: issued
+recognise:
+  about: A receipt for income tax paid (advance tax or self-assessment), e.g. Challan 280.
+  words: [challan, itns 280, advance tax, self assessment tax, cin, bsr code]
+fields: [amount, {id: challan_number, label: Challan identification number, kind: text}]
+name: "Tax challan · {issued}"
+view: {kind: general, headline: amount}

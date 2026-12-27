@@ -1,0 +1,36 @@
+- id: statements
+  title: Statements for the whole year
+  detail: For each account, the days of the year no statement covers (statements may be monthly, quarterly, yearly or for any range).
+  operator: coverage
+  type: bank-statement
+  per: account
+- id: payslips
+  title: A payslip for every month
+  detail: For each employer, months between the first and last payslip of the year that have none.
+  operator: each-interval
+  every: month
+  type: payslip
+  per: issuer
+- id: t4
+  title: A T4 slip from each employer
+  detail: Each employer that paid employment income in the year issues a T4 slip.
+  operator: one-per-period
+  type: t4
+  per: issuer
+  when: payslip
+  law: [t4]
+- id: t5
+  title: A T5 slip from each bank
+  detail: Each bank that paid investment income in the year issues a T5 slip, usually from $50.
+  operator: one-per-period
+  type: t5
+  per: issuer
+  when: bank-statement
+  law: [t5]
+- id: notice-of-assessment
+  title: Notice of Assessment
+  detail: The CRA Notice of Assessment for the tax year, if a return was filed.
+  operator: one-per-period
+  type: notice-of-assessment
+  per: period
+  law: [noa]

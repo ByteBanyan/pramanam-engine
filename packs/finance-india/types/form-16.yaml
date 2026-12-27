@@ -1,0 +1,22 @@
+id: form-16
+label: Form 16
+category: income
+group: employer
+period_from: period.end
+year_by_name: true
+recognise:
+  about: The employer's certificate of salary paid and tax deducted at source for a financial year.
+  words: [form 16, form no. 16, section 203, tax deducted at source on salary, part a, part b]
+fields:
+  - {id: gross_salary, label: Gross salary, kind: money}
+  - {id: taxable_income, label: Total taxable income, kind: money}
+  - tax_deducted
+  - {id: deductor_tan, label: Employer TAN, kind: text}
+  - {id: regime, label: Tax regime chosen, kind: text}
+name: "{issuer} · Form 16 · {period}"
+notes: >-
+  The period is the financial year the salary was paid in, printed as "Assessment year" one
+  year later; give the financial year's dates. institution is the employer. regime is "new" or
+  "old" when the form says which (look for section 115BAC).
+law: [form-16, tds-salary, tax-regimes]
+view: {kind: form, headline: gross_salary, whole: gross_salary, parts: [tax_deducted]}

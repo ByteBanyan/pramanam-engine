@@ -1,0 +1,73 @@
+id: retirement-statement
+label: Retirement account statement
+category: retirement
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · {account_kind} statement · ••{account_last4} · {period}"
+recognise:
+  about: >-
+    A statement for a traditional IRA, Roth IRA, SEP-IRA, SIMPLE IRA, 401(k), Roth 401(k),
+    403(b), 457(b), Thrift Savings Plan, pension or other retirement plan.
+  words:
+    - ira statement
+    - traditional ira
+    - roth ira
+    - sep ira
+    - simple ira
+    - 401k statement
+    - roth 401k
+    - 403b statement
+    - 457b statement
+    - tsp statement
+    - retirement account
+    - plan statement
+    - participant statement
+notes: >-
+  Use account_kind exactly as the statement names it. A Roth account, a traditional account and a
+  plan are different groups even with the same issuer. Do not infer a tax treatment or a
+  contribution limit from the account name.
+fields:
+  - {id: account_kind, label: Account kind, kind: text}
+  - {id: account_value, label: Account value, kind: money}
+  - {id: vested_balance, label: Vested balance, kind: money}
+  - {id: year_to_date_contributions, label: Year-to-date contributions, kind: money}
+  - {id: year_to_date_distributions, label: Year-to-date distributions, kind: money}
+  - {id: required_minimum_distribution, label: Required minimum distribution, kind: money}
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: retirement_activity
+      title: Retirement account activity
+      about: >-
+        Every contribution, distribution, rollover, conversion, transfer, fee, buy, sell, dividend
+        or interest entry on this page, top to bottom. side is the activity exactly as printed.
+        Leave a cell empty when the statement does not print it.
+      max: 120
+      columns:
+        - id: date
+          label: Date
+          about: Transaction date exactly as printed.
+        - id: side
+          label: Activity
+          about: Contribution, distribution, rollover, conversion, transfer, buy, sell or other activity exactly as printed.
+        - id: description
+          label: Description
+          about: The activity description exactly as printed.
+        - id: security
+          label: Security
+          about: Investment or security name exactly as printed.
+        - id: quantity
+          label: Quantity
+          about: Shares or units exactly as printed.
+        - id: amount
+          label: Amount
+          about: Amount exactly as printed, including a sign or Cr or Dr marker.
+        - id: federal_tax_withheld
+          label: Federal tax withheld
+          about: Federal income tax withheld exactly as printed.
+        - id: account
+          label: Account
+          about: Account name or number exactly as printed.
+law: [retirement-accounts]
+view: {kind: brokerage, headline: account_value, rows: {list: retirement_activity, date: date, side: side, label: description, amount: amount}}

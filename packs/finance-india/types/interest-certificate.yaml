@@ -1,0 +1,9 @@
+id: interest-certificate
+label: Interest certificate
+recognise:
+  about: A bank's certificate of interest paid on deposits for a financial year, often with TDS.
+  words: [interest certificate, interest paid, tds certificate, form 16a]
+fields:
+  - {id: pan, label: PAN, kind: text}
+name: "{issuer} · Interest certificate · {period}"
+law: [tds-interest, deduction-80tta, deduction-80ttb]

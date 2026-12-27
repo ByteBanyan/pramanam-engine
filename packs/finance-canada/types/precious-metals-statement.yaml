@@ -1,0 +1,46 @@
+id: precious-metals-statement
+label: Precious metals statement
+category: investments
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · Precious metals · ••{account_last4} · {period}"
+recognise:
+  about: A dealer, custodian or storage statement for gold, silver, platinum or palladium holdings, purchases and sales.
+  words:
+    - precious metals statement
+    - bullion statement
+    - gold statement
+    - silver statement
+    - platinum statement
+    - palladium statement
+    - bullion
+    - dealer statement
+notes: >-
+  Keep dealer and custodian statements as evidence of purchases, holdings and sales. Do not infer
+  purity, metal, spot price or tax treatment.
+fields:
+  - {id: metals_held, label: Metals held, kind: text}
+  - {id: inventory_value, label: Inventory or account value, kind: money}
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: metal_activity
+      title: Precious metal activity
+      about: Every purchase, sale, transfer, storage charge or other metal movement on this page.
+      max: 120
+      columns:
+        - {id: date, label: Date, about: Transaction date exactly as printed.}
+        - {id: side, label: Side or activity, about: Buy, Sell or the other activity exactly as printed.}
+        - {id: metal, label: Metal, about: Gold, silver, platinum, palladium or other metal exactly as printed.}
+        - {id: form, label: Form, about: Bar, coin, round or other form exactly as printed.}
+        - {id: description, label: Description, about: Item description exactly as printed.}
+        - {id: purity, label: Purity, about: Purity or fineness exactly as printed.}
+        - {id: quantity, label: Quantity, about: Quantity exactly as printed.}
+        - {id: weight, label: Weight, about: Weight exactly as printed, with its unit.}
+        - {id: amount, label: Amount, about: Amount exactly as printed.}
+        - {id: fees, label: Fees, about: Fees exactly as printed.}
+        - {id: tax, label: Tax, about: Tax exactly as printed.}
+        - {id: reference, label: Reference, about: Invoice, lot or reference number exactly as printed.}
+law: [precious-metals]
+view: {kind: brokerage, headline: inventory_value, rows: {list: metal_activity, date: date, side: side, label: description, amount: amount}}

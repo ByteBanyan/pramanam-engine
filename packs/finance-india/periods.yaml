@@ -1,0 +1,19 @@
+# Indian financial years. From 1 April 2026 the Income-tax Act 2025 calls the same twelve
+# months a "tax year". Documents are filed by the year they are about (see each type's
+# period_from), not the day they arrived.
+kind: yearly
+jurisdiction: IN
+starts: 04-01
+names:
+  - until: 2026-03-31
+    label: "FY {start}-{end:yy}"
+    long: "FY {start}-{end:yy} (AY {end}-{next:yy})"
+  - from: 2026-04-01
+    label: "Tax year {start}-{end:yy}"
+law: [tax-year]
+# How documents about a whole year name it instead of printing its dates (types with
+# year_by_name). An assessment year is the year after the one it assesses.
+printed:
+  - words: [financial year, f.y., fy, tax year, previous year]
+  - words: [assessment year, a.y., ay]
+    offset: -1

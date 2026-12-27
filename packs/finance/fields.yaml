@@ -1,0 +1,12 @@
+# Shared fields: the same id means the same thing in every finance pack.
+- {id: tax_deducted, label: Tax deducted at source, kind: money}
+- {id: interest_amount, label: Interest paid or credited, kind: money}
+- {id: gross_pay, label: Gross pay, kind: money}
+- {id: net_pay, label: Net pay, kind: money}
+- {id: opening_balance, label: Opening balance, kind: money}
+- {id: closing_balance, label: Closing balance, kind: money}
+- {id: total_debits, label: Total debits, kind: money}
+- {id: total_credits, label: Total credits, kind: money}
+- {id: amount, label: Amount, kind: money}
+- {id: policy_number, label: Policy number, kind: text}
+- {id: tax_id, label: Tax identification number, kind: text}

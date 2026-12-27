@@ -1,0 +1,13 @@
+id: home-loan-certificate
+label: Home loan interest certificate
+category: property-loans
+period_from: period.end
+recognise:
+  about: A lender's certificate of principal and interest repaid on a housing loan for a year.
+  words: [home loan, housing loan, interest certificate, principal repaid, provisional certificate]
+fields:
+  - {id: interest_paid, label: Interest paid, kind: money}
+  - {id: principal_paid, label: Principal repaid, kind: money}
+name: "{issuer} · Home loan certificate · {period}"
+law: [home-loan-interest]
+view: {kind: tax-return, steps: [interest_paid, principal_paid]}

@@ -1,0 +1,5 @@
+# The year for a CA: one folder, a numbered subfolder per category, named copies of the files.
+folder: "Pramanam · {period}"
+path: "{category.n} {category}/{document}"
+index: true     # index.csv: name, type, issuer, period, and the key values read
+figures: true   # figures.csv: each figure with every value it used

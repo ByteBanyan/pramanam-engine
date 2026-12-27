@@ -1,0 +1,92 @@
+id: 1099-b
+label: Form 1099-B
+category: investments
+group: account
+period_from: period.end
+year_by_name: true
+name: "{issuer} · 1099-B · ••{account_last4} · {period}"
+recognise:
+  about: A broker's statement of proceeds from sales of securities, precious metals or barter exchanges for a calendar year.
+  words: [1099-b, 1099b, proceeds from broker transactions, broker transactions, cost basis, gain or loss, proceeds from broker and barter exchange transactions]
+  titles: ["Form 1099-B"]
+fields:
+  - {id: proceeds, label: Gross proceeds (box 1d), kind: money}
+  - {id: cost_basis, label: Cost or other basis (box 1e), kind: money}
+  - {id: gain_loss, label: Gain or loss, kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 4), kind: money}
+  - {id: loss_not_allowed, label: Loss not allowed based on amount in box 1d (box 7), kind: text}
+  - {id: basis_reported_to_irs, label: Basis reported to IRS (box 12), kind: text}
+  - {id: closed_contract_profit_loss, label: Profit or loss on closed contracts (box 8), kind: money}
+  - {id: unrealized_open_contracts_prior, label: Unrealized profit or loss on open contracts at prior year end (box 9), kind: money}
+  - {id: unrealized_open_contracts_current, label: Unrealized profit or loss on open contracts at this year end (box 10), kind: money}
+  - {id: aggregate_profit_loss, label: Aggregate profit or loss on contracts (box 11), kind: money}
+  - {id: bartering, label: Bartering (box 13), kind: money}
+  - {id: state, label: State (box 14), kind: text}
+  - {id: state_id, label: State identification number (box 15), kind: text}
+  - {id: state_tax_withheld, label: State income tax withheld (box 16), kind: money}
+notes: >-
+  Form 1099-B reports sales and other dispositions, not purchases. Box 1a is the property
+  description exactly as printed, including any quantity or CUSIP. Do not infer a ticker, a cost
+  basis, a term or a Form 8949 checkbox; leave anything not printed empty.
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: sales
+      title: Security sales
+      about: >-
+        Every sale, redemption, exchange or other disposition on this page, including precious
+        metals and collectibles. description is box 1a exactly as printed; security is the security
+        or property name as printed; ticker is a symbol only when the page prints it. Never infer a
+        ticker or a missing value. Leave boxes not printed empty.
+      max: 120
+      columns:
+        - id: description
+          label: Description (box 1a)
+          about: The property description exactly as printed, including quantity or CUSIP.
+        - id: security
+          label: Security
+          about: The security or property name exactly as printed.
+        - id: ticker
+          label: Ticker
+          about: The ticker symbol exactly as printed, empty if not printed.
+        - id: quantity
+          label: Quantity
+          about: Shares, units or quantity exactly as printed.
+        - id: acquired
+          label: Date acquired (box 1b)
+          about: Exactly as printed; empty for a noncovered security.
+        - id: sold
+          label: Date sold or disposed (box 1c)
+          about: Exactly as printed.
+        - id: proceeds
+          label: Proceeds (box 1d)
+          about: Exactly as printed.
+        - id: cost_basis
+          label: Cost or other basis (box 1e)
+          about: Exactly as printed; empty for a noncovered security.
+        - id: accrued_market_discount
+          label: Accrued market discount (box 1f)
+          about: Exactly as printed; empty if not printed.
+        - id: wash_sale_loss_disallowed
+          label: Wash sale loss disallowed (box 1g)
+          about: Exactly as printed; empty if not printed.
+        - id: gain_loss
+          label: Gain or loss
+          about: The gain or loss exactly as printed, if the form prints it.
+        - id: gain_loss_type
+          label: Type of gain or loss (box 2)
+          about: The short-term, long-term or ordinary designation exactly as printed.
+        - id: collectibles_or_qof
+          label: Collectibles or QOF (box 3)
+          about: The checked box or wording exactly as printed; empty if not printed.
+        - id: noncovered_security
+          label: Noncovered security (box 5)
+          about: The checked box or wording exactly as printed; empty if not printed.
+        - id: reported_to_irs
+          label: Reported to IRS (box 6)
+          about: Gross or net proceeds exactly as printed; empty if not printed.
+        - id: form_8949_checkbox
+          label: Applicable Form 8949 checkbox
+          about: The code or checkbox exactly as printed; empty if not printed.
+law: [1099-b]
+view: {kind: brokerage, headline: proceeds, rows: {list: sales, date: sold, label: description, amount: proceeds, gain: gain_loss}}

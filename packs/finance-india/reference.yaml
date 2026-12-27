@@ -1,0 +1,32 @@
+# Cited values with the dates they apply. Shown alongside figures and answers; never used to
+# tell anyone what to do.
+- id: tds-194a-threshold
+  title: TDS on interest other than securities, threshold per payer (banks)
+  law: tds-interest
+  values:
+    - {from: 2019-04-01, until: 2025-03-31, general: "40000", senior: "50000"}
+    - {from: 2025-04-01, general: "50000", senior: "100000"}
+  status: draft — verify before release
+- id: 80tta-limit
+  title: Deduction for savings account interest (old regime)
+  law: deduction-80tta
+  values: [{from: 2012-04-01, amount: "10000"}]
+  status: draft — verify before release
+- id: 80ttb-limit
+  title: Deduction for deposit interest, resident senior citizens (old regime)
+  law: deduction-80ttb
+  values: [{from: 2018-04-01, amount: "50000"}]
+  status: draft — verify before release
+- id: 80c-limit
+  title: Deductions under section 80C (old regime)
+  law: deduction-80c
+  values: [{from: 2014-04-01, amount: "150000"}]
+  status: draft — verify before release
+- id: standard-deduction
+  title: Standard deduction on salary
+  law: tax-regimes
+  values:
+    - {from: 2019-04-01, old: "50000"}
+    - {from: 2023-04-01, old: "50000", new: "50000"}
+    - {from: 2024-04-01, old: "50000", new: "75000"}
+  status: draft — verify before release

@@ -1,0 +1,105 @@
+=== payslip
+Northstar Tools Inc | Earnings Statement
+Employee: A Specimen | Pay period: 03/01/2024 - 03/15/2024 | Pay date: 03/20/2024
+Gross pay | 3,000.00
+Federal withholding | 310.00
+Net pay | 2,390.00
+=== w-2
+Form W-2 Wage and Tax Statement | 2024 | Copy B
+Employer: Northstar Tools Inc | EIN 00-0000000
+Employee: A Specimen
+1 Wages, tips, other compensation | 72,000.00
+2 Federal income tax withheld | 7,440.00
+3 Social security wages | 72,000.00
+5 Medicare wages and tips | 72,000.00
+=== 1099-int
+Payer: Coral Bank | OMB No. 1545-0112 | Form 1099-INT (Rev. January 2024)
+Interest Income | For calendar year 2024
+Account number XXXX4411
+1 Interest income | 45.10
+4 Federal income tax withheld | 0.00
+=== 1099-div
+Payer: Cedar Brokerage | 2024 | Form 1099-DIV
+Dividends and Distributions
+Account number XXXX8822
+1a Total ordinary dividends | 210.00
+1b Qualified dividends | 180.00
+=== 1099-b
+Payer: Cedar Brokerage | Form 1099-B | Tax Year 2024
+Summary of 2024 Proceeds From Broker and Barter Exchange Transactions
+Account number XXXX8822
+Description (1a) | Acquired (1b) | Sold (1c) | Proceeds (1d) | Cost (1e)
+10 sh ACME SPECIMEN | 01/02/2023 | 03/04/2024 | 1,234.56 | 1,100.00
+=== form-1099-consolidated
+Cedar Brokerage | 2024 Consolidated Form 1099
+Account number XXXX8822
+1099-DIV 1a Total ordinary dividends | 210.00
+1099-INT 1 Interest income | 12.00
+1099-B Total proceeds | 1,234.56
+=== form-1099-g
+Payer: State of Specimen | Form 1099-G | For calendar year 2024
+Certain Government Payments
+1 Unemployment compensation | 1,500.00
+=== form-1099-misc
+Payer: Teak Rentals LLC | Form 1099-MISC | For calendar year 2024
+Miscellaneous Information
+1 Rents | 6,000.00
+3 Other income | 250.00
+=== form-1099-nec
+Payer: Maple Studio LLC | Form 1099-NEC | For calendar year 2024
+Nonemployee Compensation
+1 Nonemployee compensation | 4,200.00
+=== form-1099-r
+Payer: Pearl Retirement Trust | 2024 | Form 1099-R
+Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs
+1 Gross distribution | 5,000.00
+2a Taxable amount | 5,000.00
+=== form-5498
+Trustee: Pearl Retirement Trust | 2024 | Form 5498
+IRA Contribution Information
+1 IRA contributions | 0.00
+5 FMV of account | 41,000.00
+10 Roth IRA contributions | 6,500.00
+=== form-1098
+Lender: Amber Home Loans | Form 1098 | For calendar year 2024
+Mortgage Interest Statement
+1 Mortgage interest received | 9,800.00
+10 Other: real estate taxes | 3,100.00
+=== form-ssa-1099
+FORM SSA-1099 - SOCIAL SECURITY BENEFIT STATEMENT | 2024
+Box 3 Benefits Paid in 2024 | 18,000.00
+Box 4 Benefits Repaid to SSA in 2024 | 0.00
+Box 5 Net Benefits for 2024 | 18,000.00
+=== form-1040
+Form 1040 | U.S. Individual Income Tax Return | 2024
+Filing status: Single | A Specimen
+11 Adjusted gross income | 72,255.10
+15 Taxable income | 57,655.10
+24 Total tax | 7,700.00
+=== bank-statement
+Coral Bank | Account Statement | Routing number 000000000
+Checking account XXXX4411 | 03/01/2024 - 03/31/2024
+Beginning balance | $1,000.00
+03/20 | NORTHSTAR TOOLS PAYROLL | 2,390.00 | 3,390.00
+Ending balance | $3,390.00
+=== brokerage-statement
+Cedar Brokerage | Brokerage Statement | Member SIPC
+Account number XXXX8822 | 03/01/2024 - 03/31/2024
+Account value | 12,400.00
+Date | Activity | Security | Quantity | Amount
+03/04/2024 | Sell | ACME SPECIMEN | 10 | 1,234.56
+=== mortgage-statement
+Amber Home Loans | Mortgage Statement | 03/01/2024 - 03/31/2024
+Loan number XXXX7733
+Principal balance | 210,000.00
+=== precious-metals-statement
+Northstar Metals Depot | Precious Metals Statement
+Account XXXX6789 | 01/01/2024 - 12/31/2024
+Date | Activity | Metal | Quantity | Amount
+01/15/2024 | Buy | Gold bar 1 oz .9999 | 1 | 2,150.00
+=== retirement-statement
+Pearl Retirement Trust | Roth IRA Statement
+Account XXXX5566 | 01/01/2024 - 03/31/2024
+Account value | 41,000.00
+Date | Activity | Amount
+02/10/2024 | Contribution | 500.00

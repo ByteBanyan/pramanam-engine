@@ -1,0 +1,14 @@
+id: bank-statement
+label: Bank statement
+category: banking
+group: account
+table: transactions
+period_from: period.end
+name: "{issuer} · Statement · ••{account_last4} · {period}"
+recognise:
+  about: A bank statement for a chequing or savings account, for any period.
+  words: [bank statement, account statement, statement of account, opening balance, closing balance, chequing, savings]
+  titles: [Bank Statement, Bank Account Statement, Checking Account Statement, Chequing Account Statement, Savings Account Statement]
+notes: >-
+  Canadian statements may show deposits and withdrawals in separate columns or as signed amounts.
+  Leave a value empty when the page does not print it.

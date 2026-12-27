@@ -1,0 +1,45 @@
+id: retirement-statement
+label: Retirement account statement
+category: retirement
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · {account_kind} statement · ••{account_last4} · {period}"
+recognise:
+  about: A statement for an RRSP, TFSA, RRIF, FHSA, RESP, LIRA, LIF, DPSP or pension account.
+  words:
+    - rrsp statement
+    - tfsa statement
+    - rrif statement
+    - fhsa statement
+    - resp statement
+    - lira statement
+    - lif statement
+    - pension statement
+    - retirement account statement
+notes: >-
+  Use account_kind exactly as the statement names it. RRSP, TFSA, RRIF, FHSA and pension accounts
+  are different groups even with the same issuer. Do not infer contribution room or tax treatment.
+fields:
+  - {id: account_kind, label: Account kind, kind: text}
+  - {id: account_value, label: Account value, kind: money}
+  - {id: year_to_date_contributions, label: Year-to-date contributions, kind: money}
+  - {id: year_to_date_withdrawals, label: Year-to-date withdrawals, kind: money}
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: retirement_activity
+      title: Retirement account activity
+      about: Every contribution, withdrawal, transfer, fee, buy, sell, dividend or interest entry on this page.
+      max: 120
+      columns:
+        - {id: date, label: Date, about: Transaction date exactly as printed.}
+        - {id: side, label: Activity, about: Contribution, withdrawal, transfer, buy, sell or other activity exactly as printed.}
+        - {id: description, label: Description, about: Activity description exactly as printed.}
+        - {id: security, label: Security, about: Investment name exactly as printed.}
+        - {id: quantity, label: Quantity, about: Shares or units exactly as printed.}
+        - {id: amount, label: Amount, about: Amount exactly as printed.}
+        - {id: tax_withheld, label: Tax withheld, about: Tax withheld exactly as printed.}
+        - {id: account, label: Account, about: Account name or number exactly as printed.}
+law: [registered-plans]
+view: {kind: brokerage, headline: account_value, rows: {list: retirement_activity, date: date, side: side, label: description, amount: amount}}

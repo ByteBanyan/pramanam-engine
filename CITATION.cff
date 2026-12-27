@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: "pramanam-engine: local-first reading of personal financial documents, with evidence"
+authors:
+  - family-names: Kumarskandpriya
+    given-names: Viswanath
+    affiliation: ByteBanyan Labs
+version: 0.1.0
+date-released: 2026-12-26
+license: Apache-2.0
+repository-code: https://github.com/ByteBanyan/pramanam-engine

@@ -1,0 +1,7 @@
+id: interest-certificate
+label: Interest certificate
+abstract: true
+category: banking
+period_from: period.end
+fields: [interest_amount, tax_deducted]
+view: {kind: form, headline: interest_amount, whole: interest_amount, parts: [tax_deducted]}

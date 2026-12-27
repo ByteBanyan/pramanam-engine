@@ -1,0 +1,11 @@
+id: donation-receipt
+label: Donation receipt
+category: investments
+period_from: issued
+recognise:
+  about: A receipt for a donation to a charity or fund, often citing section 80G.
+  words: [donation, 80g, receipt, trust, charitable]
+fields: [amount]
+name: "{issuer} · Donation receipt · {issued}"
+law: [deduction-80g]
+view: {kind: general, headline: amount}

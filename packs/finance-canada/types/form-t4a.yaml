@@ -1,0 +1,19 @@
+id: t4a
+label: T4A slip
+category: income
+group: employer
+period_from: period.end
+year_by_name: true
+name: "{issuer} · T4A · {period}"
+recognise:
+  about: A Statement of Pension, Retirement, Annuity, and Other Income (T4A).
+  words: [t4a, statement of pension, retirement, annuity, other income, pension income]
+  titles: ["Statement of Pension, Retirement", "T4A Statement of Pension, Retirement"]
+fields:
+  - {id: pension_income, label: Pension or superannuation (box 016), kind: money}
+  - {id: lump_sum_payments, label: Lump-sum payments (box 018), kind: money}
+  - {id: self_employed_commissions, label: Self-employed commissions (box 020), kind: money}
+  - {id: other_income, label: Other income (box 028), kind: money}
+  - {id: tax_deducted, label: Income tax deducted (box 022), kind: money}
+law: [t4a]
+view: {kind: form}

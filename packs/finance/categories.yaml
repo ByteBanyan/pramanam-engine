@@ -1,0 +1,23 @@
+# Sections inside each period, in this order. "about" also tells the reading model what belongs
+# where. "Other" always exists; the engine adds it last.
+- id: income
+  label: Salary & income
+  about: Payslips, salary certificates, pension slips and other income statements.
+- id: banking
+  label: Banking
+  about: Bank statements, interest certificates, deposit receipts.
+- id: investments
+  label: Investments & deductions
+  about: Mutual fund and broker statements, insurance premiums, rent and donation receipts.
+- id: taxes-paid
+  label: Tax statements & taxes paid
+  about: Annual tax statements from the tax department (such as Form 26AS, AIS and TIS), tax payment challans.
+- id: foreign
+  label: Foreign
+  about: Foreign remittances, foreign bank accounts, tax residency papers.
+- id: property-loans
+  label: Property & loans
+  about: Home and other loan statements, property tax receipts, sale and purchase deeds.
+- id: bills
+  label: Bills & receipts
+  about: Invoices, utility bills and receipts worth keeping.

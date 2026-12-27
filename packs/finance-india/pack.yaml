@@ -1,0 +1,12 @@
+id: finance-india
+kind: implementation
+extends: finance
+name: Finance · India
+country: IN
+version: 2027.1.1
+format: 1
+summary: >-
+  For a resident individual in India: payslips, Form 16, bank statements, interest
+  certificates, Form 26AS, AIS and common receipts, filed by financial year, with notes on the
+  old and new tax regimes.
+signer: ByteBanyan

@@ -1,0 +1,43 @@
+# Values added up in code, each listing every value it used.
+- id: savings-interest
+  title: Savings interest credited
+  detail: Credit rows on bank statements whose description names interest.
+  operator: sum-rows
+  types: [bank-statement]
+  rows:
+    side: credit
+    match: [interest, int.pd, int pd, int.cr, int cr, int. cr, sb int, int.coll, intt]
+  law: [deduction-80tta, deduction-80ttb]
+- id: certified-interest
+  title: Interest on interest certificates
+  detail: Interest paid as certified by each bank.
+  operator: sum-field
+  types: [interest-certificate]
+  field: interest_amount
+- id: tis-interest
+  title: Savings interest in the TIS
+  detail: Interest from savings bank accounts as derived in the Taxpayer Information Summary, to set beside the interest on statements.
+  operator: sum-field
+  types: [tis]
+  field: interest_savings
+  law: [form-26as-ais]
+- id: salary
+  title: Gross salary on payslips
+  detail: Gross pay on each payslip.
+  operator: sum-field
+  types: [payslip]
+  field: gross_pay
+- id: tds
+  title: Tax deducted at source (TDS)
+  detail: TDS on each document, kept apart by kind of document because the same tax can appear on several (a payslip, Form 16 and Form 26AS).
+  operator: sum-field
+  types: [payslip, form-16, interest-certificate, form-26as, ais]
+  field: tax_deducted
+  by: type
+- id: rent
+  title: Rent paid
+  detail: Amounts on rent receipts.
+  operator: sum-field
+  types: [rent-receipt]
+  field: amount
+  law: [hra-exemption]

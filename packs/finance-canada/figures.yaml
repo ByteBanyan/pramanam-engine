@@ -1,0 +1,36 @@
+- id: employment-income
+  title: Employment income (T4, box 14)
+  detail: Employment income reported on T4 slips.
+  operator: sum-field
+  types: [t4]
+  field: employment_income
+  law: [t4]
+- id: tax-deducted
+  title: Income tax deducted
+  detail: Income tax deducted, kept apart by slip type because the same taxpayer may receive several slips.
+  operator: sum-field
+  types: [t4, t4a]
+  field: tax_deducted
+  by: type
+- id: interest-income
+  title: Interest income (T5, box 13)
+  detail: Interest from Canadian sources reported on T5 slips.
+  operator: sum-field
+  types: [t5]
+  field: interest_income
+  by: type
+  law: [t5]
+- id: capital-proceeds
+  title: Securities proceeds (T5008)
+  detail: Proceeds or disposition value reported on T5008 slips.
+  operator: sum-field
+  types: [t5008]
+  field: proceeds
+  law: [t5008]
+- id: rrsp-contributions
+  title: RRSP contributions
+  detail: RRSP contributions reported on contribution receipts.
+  operator: sum-field
+  types: [rrsp-receipt]
+  field: contribution_amount
+  law: [rrsp]

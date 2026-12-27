@@ -1,0 +1,15 @@
+id: form-1099-nec
+label: Form 1099-NEC
+category: income
+group: issuer
+year_by_name: true
+name: "{issuer} · 1099-NEC · {period}"
+recognise:
+  about: A payer's statement of nonemployee compensation paid for a calendar year.
+  words: [1099-nec, 1099nec, nonemployee compensation, independent contractor, box 1 nonemployee comp]
+  titles: ["Form 1099-NEC"]
+fields:
+  - {id: nonemployee_compensation, label: Nonemployee compensation (box 1; 1a from 2026), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 4), kind: money}
+law: [1099-nec-misc]
+view: {kind: form, headline: nonemployee_compensation, whole: nonemployee_compensation, parts: [federal_tax_withheld]}

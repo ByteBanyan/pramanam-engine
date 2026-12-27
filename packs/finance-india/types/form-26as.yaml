@@ -1,0 +1,15 @@
+id: form-26as
+label: Form 26AS
+category: taxes-paid
+period_from: period.end
+year_by_name: true
+recognise:
+  about: The Income Tax Department's annual tax credit statement (TRACES).
+  words: [form 26as, annual tax statement, traces, tax credit statement]
+fields:
+  - {id: tax_deducted, label: Total tax deducted (TDS), kind: money}
+  - {id: tax_collected, label: Total tax collected (TCS), kind: money}
+name: "Form 26AS · {period}"
+notes: institution is the Income Tax Department.
+law: [form-26as-ais]
+view: {kind: tax-return, headline: tax_deducted, steps: [tax_deducted, tax_collected]}

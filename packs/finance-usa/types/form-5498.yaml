@@ -1,0 +1,16 @@
+id: form-5498
+label: Form 5498
+category: retirement
+group: account
+year_by_name: true
+name: "{issuer} · 5498 · ••{account_last4} · {period}"
+recognise:
+  about: An IRA trustee's statement of contributions and fair market value for a calendar year.
+  words: [5498, ira contribution information, roth conversion, traditional ira, fair market value]
+  titles: ["Form 5498", "IRA Contribution Information"]
+fields:
+  - {id: regular_contributions, label: IRA contributions (box 1), kind: money}
+  - {id: roth_contributions, label: Roth IRA contributions (box 10), kind: money}
+  - {id: fair_market_value, label: Fair market value of the account (box 5), kind: money}
+law: [5498]
+view: {kind: form, headline: fair_market_value}

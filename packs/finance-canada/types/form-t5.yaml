@@ -1,0 +1,20 @@
+id: t5
+label: T5 slip
+category: investments
+group: account
+period_from: period.end
+year_by_name: true
+name: "{issuer} · T5 · ••{account_last4} · {period}"
+recognise:
+  about: A Statement of Investment Income (T5 slip).
+  words: [t5, statement of investment income, interest from canadian sources, eligible dividends, foreign income]
+  titles: ["Statement of Investment Income", "T5 Statement of Investment Income"]
+fields:
+  - {id: interest_income, label: Interest from Canadian sources (box 13), kind: money}
+  - {id: eligible_dividends, label: Actual amount of eligible dividends (box 24), kind: money}
+  - {id: other_dividends, label: Actual amount of dividends other than eligible (box 10), kind: money}
+  - {id: foreign_income, label: Foreign income (box 15), kind: money}
+  - {id: foreign_tax_paid, label: Foreign tax paid (box 16), kind: money}
+  - {id: capital_gains_dividends, label: Capital gains dividends (box 18), kind: money}
+law: [t5]
+view: {kind: form}

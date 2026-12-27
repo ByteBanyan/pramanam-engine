@@ -1,0 +1,9 @@
+id: insurance-premium-receipt
+label: Insurance premium receipt
+abstract: true
+category: investments
+any_country: true
+group: policy
+period_from: issued
+fields: [policy_number, amount]
+view: {kind: general, headline: amount}

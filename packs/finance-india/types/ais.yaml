@@ -1,0 +1,24 @@
+id: ais
+label: Annual Information Statement (AIS)
+category: taxes-paid
+period_from: period.end
+year_by_name: true
+recognise:
+  about: >-
+    The Income Tax Department's Annual Information Statement for a financial year: TDS and TCS,
+    and information reported about the taxpayer (interest, dividends, securities, property).
+  words: [annual information statement, ais, part b1, part b2, sft information, information category]
+fields:
+  - {id: pan, label: PAN, kind: text}
+  - tax_deducted
+  - {id: tax_collected, label: Total tax collected (TCS), kind: money}
+  - {id: interest_income, label: Interest income, kind: money}
+  - {id: dividend_income, label: Dividend income, kind: money}
+name: "AIS · {period}"
+notes: >-
+  institution is the Income Tax Department. The page names the financial year and the
+  assessment year instead of printing dates: give null for period_from and period_to.
+  tax_deducted, tax_collected, interest_income and dividend_income only where a total for all
+  of it is printed.
+law: [form-26as-ais]
+view: {kind: tax-return, headline: tax_deducted, steps: [interest_income, dividend_income, tax_deducted, tax_collected]}

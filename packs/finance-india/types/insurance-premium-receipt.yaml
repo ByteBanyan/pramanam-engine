@@ -1,0 +1,7 @@
+id: insurance-premium-receipt
+label: Insurance premium receipt
+recognise:
+  about: A receipt for a life or health insurance premium paid.
+  words: [premium receipt, premium paid, policy number, sum assured, health insurance]
+name: "{issuer} · Premium receipt · {issued}"
+law: [deduction-80c, deduction-80d]

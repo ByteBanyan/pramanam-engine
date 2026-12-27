@@ -1,0 +1,19 @@
+id: form-1099-r
+label: Form 1099-R
+category: retirement
+group: account
+year_by_name: true
+name: "{issuer} · 1099-R · ••{account_last4} · {period}"
+recognise:
+  about: A plan administrator's statement of a distribution from a retirement account for a calendar year.
+  words: [1099-r, 1099r, distributions from pensions, ira distribution, 401k distribution, retirement distribution]
+  titles: ["Form 1099-R"]
+fields:
+  - {id: gross_distribution, label: Gross distribution (box 1), kind: money}
+  - {id: taxable_amount, label: Taxable amount (box 2a), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 4), kind: money}
+notes: >-
+  The gross distribution is box 1 and federal income tax withheld is box 4. The account is the
+  payer of the distribution, such as an IRA custodian or a plan.
+law: [1099-r]
+view: {kind: form, headline: gross_distribution, whole: gross_distribution, parts: [federal_tax_withheld]}

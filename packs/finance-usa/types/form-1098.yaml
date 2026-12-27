@@ -1,0 +1,15 @@
+id: form-1098
+label: Form 1098
+category: property-loans
+group: issuer
+year_by_name: true
+name: "{issuer} · 1098 · {period}"
+recognise:
+  about: A lender's statement of mortgage interest received for a calendar year.
+  words: [1098, mortgage interest statement, home mortgage interest, mortgage interest paid, box 1 interest]
+  titles: ["Form 1098", "Mortgage Interest Statement"]
+fields:
+  - {id: mortgage_interest, label: Mortgage interest received (box 1), kind: money}
+  - {id: property_taxes, label: Real estate taxes, where the lender shows them (box 10), kind: money}
+law: [1098]
+view: {kind: form, headline: mortgage_interest}

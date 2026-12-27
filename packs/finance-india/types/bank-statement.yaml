@@ -1,0 +1,9 @@
+id: bank-statement
+label: Bank statement
+recognise:
+  about: A bank's statement of account for a savings or current account, for any period.
+  words: [statement of account, account statement, opening balance, closing balance, ifsc]
+name: "{issuer} · Statement · ••{account_last4} · {period}"
+notes: >-
+  Indian banks print debits as Dr / withdrawal and credits as Cr / deposit; balances may carry
+  Cr or Dr. Interest credited appears as a row such as "Int.Pd" or "Interest credit".

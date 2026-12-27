@@ -1,0 +1,38 @@
+id: brokerage-statement
+label: Brokerage statement
+category: investments
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · Brokerage statement · ••{account_last4} · {period}"
+recognise:
+  about: A brokerage or investment account statement listing holdings and activity.
+  words: [brokerage statement, investment statement, account value, positions, holdings, trade confirmation, book value]
+  titles: [Brokerage Statement, Brokerage Account Statement]
+notes: >-
+  Keep buys and sells as printed. Do not infer a ticker, side, amount or tax treatment.
+fields:
+  - {id: account_kind, label: Account kind, kind: text}
+  - {id: account_value, label: Account value, kind: money}
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: trades
+      title: Brokerage activity
+      about: >-
+        Every buy, sell, dividend, distribution, transfer, deposit, withdrawal, fee or other
+        activity on this page, top to bottom. side is Buy, Sell or the other activity exactly as
+        printed. Leave a cell empty when the statement does not print it.
+      max: 120
+      columns:
+        - {id: date, label: Date, about: Trade or activity date exactly as printed.}
+        - {id: side, label: Side or activity, about: Buy, Sell or the other activity exactly as printed.}
+        - {id: security, label: Security, about: Security or investment name exactly as printed.}
+        - {id: ticker, label: Ticker, about: Ticker symbol exactly as printed, empty if not printed.}
+        - {id: quantity, label: Quantity, about: Shares or units exactly as printed.}
+        - {id: price, label: Price, about: Price per share or unit exactly as printed.}
+        - {id: amount, label: Amount, about: Amount exactly as printed, including any sign.}
+        - {id: fees, label: Fees, about: Commission or fees exactly as printed.}
+        - {id: settle_date, label: Settlement date, about: Settlement date exactly as printed.}
+        - {id: description, label: Description, about: The activity description exactly as printed.}
+view: {kind: brokerage, headline: account_value, rows: {list: trades, date: date, side: side, label: security, amount: amount}}

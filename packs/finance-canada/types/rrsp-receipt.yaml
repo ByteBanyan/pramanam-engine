@@ -1,0 +1,15 @@
+id: rrsp-receipt
+label: RRSP contribution receipt
+category: retirement
+group: account
+period_from: period.end
+name: "{issuer} · RRSP receipt · ••{account_last4} · {period}"
+recognise:
+  about: An RRSP contribution receipt for a tax year or first 60 days period.
+  words: [rrsp contribution receipt, registered retirement savings plan, contribution receipt, first 60 days]
+fields:
+  - {id: contribution_amount, label: Contribution amount, kind: money}
+  - {id: contribution_date, label: Contribution date, kind: date}
+  - {id: first_60_days, label: First 60 days of year, kind: text}
+law: [rrsp]
+view: {kind: general, headline: contribution_amount}

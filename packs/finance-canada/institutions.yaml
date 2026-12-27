@@ -1,0 +1,59 @@
+# Banks and brokers whose name heading a page says it is from Canada.
+# Leave out names used in several countries (Edward Jones, Sun Life, plain "TD" or "BMO").
+# The Canadian arm of a foreign company goes here under its full name: the longest name wins.
+# Banks and credit unions
+- Royal Bank of Canada
+- RBC Royal Bank
+- Banque Royale du Canada
+- TD Canada Trust
+- Toronto-Dominion Bank
+- Bank of Nova Scotia
+- Scotiabank
+- Bank of Montreal
+- BMO Bank of Montreal
+- Banque de Montréal
+- CIBC
+- Canadian Imperial Bank of Commerce
+- National Bank of Canada
+- Banque Nationale du Canada
+- Desjardins
+- Caisse Desjardins
+- Tangerine
+- Simplii Financial
+- EQ Bank
+- Equitable Bank
+- Laurentian Bank
+- Banque Laurentienne
+- Canadian Western Bank
+- ATB Financial
+- Manulife Bank
+- HSBC Bank Canada
+- ICICI Bank Canada
+- SBI Canada Bank
+- State Bank of India (Canada)
+- Capital One Bank (Canada Branch)
+- President's Choice Financial
+- PC Financial
+- Meridian Credit Union
+- Vancity
+- Coast Capital Savings
+- Servus Credit Union
+- Alterna Savings
+# Brokers and fund companies
+- RBC Direct Investing
+- RBC Dominion Securities
+- TD Direct Investing
+- TD Waterhouse Canada
+- Scotia iTRADE
+- BMO InvestorLine
+- BMO Nesbitt Burns
+- National Bank Direct Brokerage
+- National Bank Financial
+- Questrade
+- Wealthsimple
+- Qtrade
+- CI Direct Investing
+- Interactive Brokers Canada
+- Fidelity Investments Canada
+- Vanguard Investments Canada
+- Raymond James Ltd

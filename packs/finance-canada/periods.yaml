@@ -1,0 +1,25 @@
+kind: yearly
+jurisdiction: CA
+starts: 01-01
+names:
+  - from: 0001-01-01
+    label: "TY {start}"
+    long: "Tax year {start}"
+law: [tax-year]
+# How slips name their year: one year right after or before these words ("Year | Année | 2024").
+printed:
+  - words:
+      - tax year
+      - taxation year
+      - calendar year
+      - year
+      - année
+      - statement of remuneration paid
+      - statement of investment income
+      - statement of securities transactions
+      - t4
+      - t4a
+      - t3
+      - t5
+      - t5008
+      - t2202

@@ -1,0 +1,37 @@
+id: t5008
+label: T5008 slip
+category: investments
+group: account
+period_from: period.end
+year_by_name: true
+name: "{issuer} · T5008 · ••{account_last4} · {period}"
+recognise:
+  about: A Statement of Securities Transactions (T5008 slip).
+  words: [t5008, statement of securities transactions, proceeds of disposition, cost or book value]
+  titles: ["Statement of Securities Transactions", "T5008 Statement of Securities Transactions"]
+fields:
+  - {id: proceeds, label: Proceeds of disposition or settlement amount (box 21), kind: money}
+  - {id: cost_or_book_value, label: Cost or book value (box 20), kind: money}
+  - {id: gain_loss, label: Gain or loss, kind: money}
+notes: >-
+  T5008 reports dispositions, not purchases. Keep cost or book value only as printed; it may be
+  blank. Do not calculate gain or loss unless the slip prints it.
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: dispositions
+      title: Securities dispositions
+      about: >-
+        Every security disposition on this page. Keep description, dates, proceeds, cost or book
+        value and gain or loss exactly as printed. Leave a value empty when the slip does not print it.
+      max: 120
+      columns:
+        - {id: description, label: Description, about: Security description exactly as printed.}
+        - {id: quantity, label: Quantity, about: Quantity exactly as printed.}
+        - {id: acquired, label: Date of acquisition, about: Exactly as printed.}
+        - {id: sold, label: Date of disposition, about: Exactly as printed.}
+        - {id: proceeds, label: Proceeds (box 21), about: Exactly as printed.}
+        - {id: cost_or_book_value, label: Cost or book value (box 20), about: Exactly as printed.}
+        - {id: gain_loss, label: Gain or loss, about: Exactly as printed.}
+law: [t5008]
+view: {kind: brokerage, headline: proceeds, rows: {list: dispositions, date: sold, label: description, amount: proceeds, gain: gain_loss}}

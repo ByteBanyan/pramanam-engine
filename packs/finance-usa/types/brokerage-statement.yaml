@@ -1,0 +1,62 @@
+id: brokerage-statement
+label: Brokerage statement
+category: investments
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · Brokerage statement · ••{account_last4} · {period}"
+recognise:
+  about: A brokerage or investment account statement listing holdings and activity.
+  words: [brokerage statement, investment statement, account value, positions, holdings, trade confirmations]
+  titles: [Brokerage Statement, Brokerage Account Statement]
+notes: >-
+  Brokerage statements may cover a taxable account, IRA or 401(k); use account_kind and
+  retirement_account only when the statement says so. A transaction may be a buy or a sell. Form
+  1099-B reports sales, not purchases, so purchases come from this statement or a trade
+  confirmation. Do not infer a side, ticker, amount or quantity.
+fields:
+  - {id: account_kind, label: Account kind, kind: text}
+  - {id: account_value, label: Account value, kind: money}
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: trades
+      title: Brokerage activity
+      about: >-
+        Every purchase, sale, dividend, distribution, transfer, deposit, withdrawal, fee or other
+        activity on this page, top to bottom. side is Buy, Sell or the other activity exactly as
+        printed. For trades give the security, ticker, quantity, price, amount, fees and dates
+        printed on the statement. Empty means the statement does not print that value.
+      max: 120
+      columns:
+        - id: date
+          label: Date
+          about: Trade date or activity date exactly as printed.
+        - id: side
+          label: Side or activity
+          about: Buy, Sell or the other activity exactly as printed.
+        - id: security
+          label: Security
+          about: Security or investment name exactly as printed.
+        - id: ticker
+          label: Ticker
+          about: Ticker symbol exactly as printed, empty if not printed.
+        - id: quantity
+          label: Quantity
+          about: Shares or units exactly as printed.
+        - id: price
+          label: Price
+          about: Price per share or unit exactly as printed.
+        - id: amount
+          label: Amount
+          about: Amount exactly as printed, including a sign or Cr or Dr marker.
+        - id: fees
+          label: Fees
+          about: Commission, fees or charges exactly as printed.
+        - id: settle_date
+          label: Settlement date
+          about: Settlement date exactly as printed.
+        - id: description
+          label: Description
+          about: The activity description exactly as printed.
+view: {kind: brokerage, headline: account_value, rows: {list: trades, date: date, side: side, label: security, amount: amount}}

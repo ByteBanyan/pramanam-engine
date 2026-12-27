@@ -1,0 +1,34 @@
+kind: yearly
+jurisdiction: US
+starts: 01-01
+names:
+  - from: 0001-01-01
+    label: "TY {start}"
+    long: "Tax year {start}"
+law: [tax-year]
+# How forms name their year: one year right after or before these words ("For calendar year
+# 2024", "2024 Form 1099-B", "Wage and Tax Statement 2024").
+printed:
+  - words:
+      - tax year
+      - calendar year
+      - form 1099
+      - 1099-b
+      - 1099-div
+      - 1099-g
+      - 1099-int
+      - 1099-misc
+      - 1099-nec
+      - 1099-r
+      - consolidated 1099
+      - consolidated form 1099
+      - proceeds from broker
+      - wage and tax statement
+      - form w-2
+      - form 1098
+      - mortgage interest statement
+      - form 5498
+      - ira contribution information
+      - ssa-1099
+      - social security benefit statement
+      - individual income tax return

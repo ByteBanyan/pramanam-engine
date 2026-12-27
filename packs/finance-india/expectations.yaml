@@ -1,0 +1,50 @@
+# What a year should contain. Operators are the engine's fixed set.
+- id: statements
+  title: Statements for the whole year
+  detail: For each account, the days of the year no statement covers (statements may be monthly, quarterly, yearly or for any range).
+  operator: coverage
+  type: bank-statement
+  per: account
+- id: payslips
+  title: A payslip for every month
+  detail: For each employer, months between the first and last payslip of the year that have none.
+  operator: each-interval
+  every: month
+  type: payslip
+  per: issuer
+- id: form-16
+  title: Form 16 from each employer
+  detail: Each employer that paid salary in the year issues a Form 16 for it.
+  operator: one-per-period
+  type: form-16
+  per: issuer
+  when: payslip
+  law: [form-16]
+- id: interest-certificate
+  title: An interest certificate from each bank
+  detail: Each bank with a statement in the year usually issues an interest certificate for it.
+  operator: one-per-period
+  type: interest-certificate
+  per: issuer
+  when: bank-statement
+- id: form-26as
+  title: Form 26AS
+  detail: One per financial year with any documents.
+  operator: one-per-period
+  type: form-26as
+  per: period
+  law: [form-26as-ais]
+- id: ais
+  title: Annual Information Statement (AIS)
+  detail: One per financial year with any documents.
+  operator: one-per-period
+  type: ais
+  per: period
+  law: [form-26as-ais]
+- id: tis
+  title: Taxpayer Information Summary (TIS)
+  detail: One per financial year with any documents; downloaded with the AIS.
+  operator: one-per-period
+  type: tis
+  per: period
+  law: [form-26as-ais]

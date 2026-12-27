@@ -1,0 +1,20 @@
+id: t4
+label: T4 slip
+category: income
+group: employer
+period_from: period.end
+year_by_name: true
+name: "{issuer} · T4 · {period}"
+recognise:
+  about: A Statement of Remuneration Paid (T4 slip) for a calendar year.
+  words: [t4, statement of remuneration paid, employment income, income tax deducted, cpp contributions, ei premiums]
+  titles: ["Statement of Remuneration Paid", "T4 Statement of Remuneration Paid"]
+fields:
+  - {id: employment_income, label: Employment income (box 14), kind: money}
+  - {id: tax_deducted, label: Income tax deducted (box 22), kind: money}
+  - {id: cpp_contributions, label: CPP contributions (box 16), kind: money}
+  - {id: ei_premiums, label: EI premiums (box 18), kind: money}
+  - {id: pensionable_earnings, label: Pensionable earnings (box 26), kind: money}
+  - {id: insurable_earnings, label: Insurable earnings (box 24), kind: money}
+law: [t4]
+view: {kind: form, headline: employment_income, whole: employment_income, parts: [tax_deducted, cpp_contributions, ei_premiums]}

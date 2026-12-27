@@ -1,0 +1,51 @@
+# Banks and brokers whose name heading a page says it is from the USA.
+# Leave out names used in several countries (Citibank, HSBC, Edward Jones, plain "TD" or "BMO").
+# Banks and credit unions
+- JPMorgan Chase Bank
+- Chase Bank
+- Bank of America
+- Wells Fargo
+- U.S. Bank
+- PNC Bank
+- Truist
+- Capital One
+- TD Bank, N.A.
+- BMO Bank N.A.
+- BMO Harris Bank
+- CIBC Bank USA
+- HSBC Bank USA
+- State Bank of India (California)
+- Citizens Bank
+- Fifth Third Bank
+- KeyBank
+- Huntington National Bank
+- M&T Bank
+- Regions Bank
+- First Citizens Bank
+- First Republic Bank
+- Ally Bank
+- Discover Bank
+- American Express National Bank
+- Synchrony Bank
+- Goldman Sachs Bank USA
+- Marcus by Goldman Sachs
+- SoFi Bank
+- USAA
+- Navy Federal Credit Union
+# Brokers and retirement plans
+- Charles Schwab
+- Fidelity Investments
+- Fidelity Brokerage Services
+- Vanguard
+- E*TRADE
+- Morgan Stanley Smith Barney
+- Merrill Lynch
+- TD Ameritrade
+- Robinhood
+- Interactive Brokers LLC
+- Raymond James & Associates
+- Ameriprise Financial
+- TIAA
+- Betterment
+- Wealthfront
+- Webull Financial

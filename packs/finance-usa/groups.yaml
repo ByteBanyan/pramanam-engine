@@ -1,0 +1,5 @@
+# Added to the domain's groups (accounts, employers, policies).
+- id: issuer
+  label: Issuers
+  key: [issuer]
+  title: "{issuer}"

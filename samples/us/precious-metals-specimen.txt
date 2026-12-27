@@ -1,0 +1,13 @@
+SPECIMEN — FAKE DATA ONLY
+Northstar Metals Depot
+Account 123456789
+Precious Metals Statement
+Period: 01/01/2025 - 12/31/2025
+
+Inventory value: 18,450.00
+
+Date        Activity   Metal   Form   Item                              Purity      Qty  Weight     Spot      Premium  Amount     Fees   Tax   Ref
+01/15/2025  Buy        Gold    Bar    10 oz Northstar cast bar           .9999       1    10 oz      2,650.00  120.00   26,620.00  25.00  0.00   INV-1001
+04/02/2025  Buy        Silver  Coin   1 oz Northstar maple coin          .999       20   20 oz        29.50    3.50    660.00    12.00  0.00   INV-1044
+09/18/2025  Sell       Gold    Bar    10 oz Northstar cast bar           .9999       1    10 oz      3,610.00   60.00   36,700.00  30.00  0.00   BUY-2003
+12/31/2025  Storage    -       -      Annual storage charge              -          -    -             -         -        60.00     -      -      ST-25

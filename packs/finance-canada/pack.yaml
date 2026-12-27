@@ -1,0 +1,11 @@
+id: finance-canada
+kind: implementation
+extends: finance
+name: Finance · Canada
+country: CA
+version: 2026.1.0
+format: 1
+summary: >-
+  For a Canadian individual filer: T4/T4A/T5/T3/T5008 slips, RRSP receipts, bank and investment
+  statements, retirement account statements, T2202 and Notice of Assessment, filed by tax year.
+signer: ByteBanyan

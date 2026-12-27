@@ -1,0 +1,18 @@
+id: form-1099-consolidated
+label: Consolidated Form 1099
+category: investments
+group: account
+year_by_name: true
+name: "{issuer} · Consolidated 1099 · ••{account_last4} · {period}"
+recognise:
+  about: A brokerage's combined 1099 package containing 1099-B, 1099-DIV, 1099-INT and other 1099 forms.
+  words: [consolidated 1099, consolidated form 1099, 1099 package, combined 1099]
+  titles: ["Consolidated Form 1099", "Consolidated 1099"]
+fields:
+  - {id: interest_income, label: Interest income (1099-INT box 1), kind: money}
+  - {id: ordinary_dividends, label: Ordinary dividends (1099-DIV box 1a), kind: money}
+  - {id: proceeds, label: Gross proceeds (1099-B box 1d), kind: money}
+  - {id: gain_loss, label: Gain or loss (1099-B), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld, kind: money}
+law: [1099-b, 1099-div, 1099-int]
+view: {kind: brokerage, headline: proceeds}

@@ -1,0 +1,21 @@
+id: w-2
+label: Form W-2
+category: income
+group: employer
+period_from: period.end
+year_by_name: true
+name: "{issuer} · W-2 · {period}"
+recognise:
+  about: The wage and tax statement an employer issues for a calendar year.
+  words: [form w-2, w-2, w2, wage and tax statement, box 1 wages, employer identification number]
+  titles: ["Form W-2", "W-2 Wage and Tax Statement", "Wage and Tax Statement"]
+fields:
+  - {id: wages, label: Wages, tips, other comp (box 1), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 2), kind: money}
+  - {id: social_security_wages, label: Social Security wages (box 3), kind: money}
+  - {id: medicare_wages, label: Medicare wages (box 5), kind: money}
+notes: >-
+  The wage box is box 1 and federal income tax withheld is box 2. The period is the calendar
+  year printed on the form. Institution is the employer.
+law: [w2]
+view: {kind: form, headline: wages, whole: wages, parts: [federal_tax_withheld]}

@@ -1,0 +1,87 @@
+id: precious-metals-statement
+label: Precious metals statement
+category: investments
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · Precious metals · ••{account_last4} · {period}"
+recognise:
+  about: >-
+    A dealer, custodian or storage statement for gold, silver, platinum or palladium holdings,
+    purchases and sales, including bullion, coins, rounds and bars.
+  words:
+    - precious metals statement
+    - bullion statement
+    - gold statement
+    - silver statement
+    - platinum statement
+    - palladium statement
+    - numismatic coins
+    - metal custody statement
+    - dealer statement
+notes: >-
+  Precious metal purchases do not appear on Form 1099-B; keep dealer statements and confirmations
+  as the evidence for what was bought and what was paid. A sale may appear on Form 1099-B when the
+  dealer reports it, but this statement is the record of the metal, weight and price. Do not
+  infer purity, metal, a spot price or a missing amount.
+fields:
+  - {id: metals_held, label: Metals held, kind: text}
+  - {id: inventory_value, label: Inventory or account value, kind: money}
+  - {id: year_to_date_purchases, label: Year-to-date purchases, kind: money}
+  - {id: year_to_date_sales, label: Year-to-date sales, kind: money}
+read:
+  shared: [people, references, fields]
+  lists:
+    - id: metal_activity
+      title: Precious metal activity
+      about: >-
+        Every purchase, sale, transfer, storage charge or other metal movement on this page, top
+        to bottom. side is Buy, Sell or the other activity exactly as printed. Keep the metal,
+        form, description, purity, quantity and weight exactly as printed; leave anything not
+        printed empty.
+      max: 120
+      columns:
+        - id: date
+          label: Date
+          about: Transaction date exactly as printed.
+        - id: side
+          label: Side or activity
+          about: Buy, Sell or the other activity exactly as printed.
+        - id: metal
+          label: Metal
+          about: Gold, silver, platinum, palladium or other metal exactly as printed.
+        - id: form
+          label: Form
+          about: Bar, coin, round, jewelry or other form exactly as printed.
+        - id: description
+          label: Description
+          about: The item description exactly as printed.
+        - id: purity
+          label: Purity
+          about: Fineness, purity or assay exactly as printed.
+        - id: quantity
+          label: Quantity
+          about: Number of items exactly as printed.
+        - id: weight
+          label: Weight
+          about: Weight exactly as printed, with its unit.
+        - id: spot_price
+          label: Spot price
+          about: Spot price exactly as printed.
+        - id: premium
+          label: Premium
+          about: Premium over spot exactly as printed.
+        - id: amount
+          label: Amount
+          about: Amount exactly as printed, including a sign or Cr or Dr marker.
+        - id: fees
+          label: Fees
+          about: Commission, storage, shipping or other fees exactly as printed.
+        - id: tax
+          label: Tax
+          about: Sales tax or other tax exactly as printed.
+        - id: reference
+          label: Reference
+          about: Invoice, lot, serial or certificate number exactly as printed.
+law: [precious-metals]
+view: {kind: brokerage, headline: inventory_value, rows: {list: metal_activity, date: date, side: side, label: description, amount: amount}}

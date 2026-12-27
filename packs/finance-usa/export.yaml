@@ -1,0 +1,4 @@
+folder: "Pramanam · {period}"
+path: "{category.n} {category}/{document}"
+index: true
+figures: true

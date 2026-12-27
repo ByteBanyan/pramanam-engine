@@ -1,0 +1,11 @@
+id: remittance-advice
+label: Foreign remittance advice
+category: foreign
+period_from: issued
+recognise:
+  about: A bank's advice of money sent abroad or received from abroad (outward or inward remittance).
+  words: [remittance, swift, outward remittance, inward remittance, lrs, purpose code, fx rate]
+fields: [amount]
+name: "{issuer} · Remittance · {issued}"
+law: [lrs-tcs]
+view: {kind: transfer, headline: amount, from_people: [remitter, sender, applicant], to_people: [beneficiary, payee, receiver]}

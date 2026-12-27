@@ -1,0 +1,10 @@
+id: fd-receipt
+label: Fixed deposit receipt
+category: banking
+period_from: issued
+recognise:
+  about: A bank's receipt or advice for a fixed or term deposit.
+  words: [fixed deposit, term deposit, fd receipt, maturity value, maturity date]
+fields: [amount]
+name: "{issuer} · Fixed deposit · {issued}"
+view: {kind: general, headline: amount}

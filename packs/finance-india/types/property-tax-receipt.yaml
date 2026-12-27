@@ -1,0 +1,10 @@
+id: property-tax-receipt
+label: Property tax receipt
+category: property-loans
+period_from: issued
+recognise:
+  about: A municipal receipt for property tax paid.
+  words: [property tax, municipal corporation, assessment number, house tax]
+fields: [amount]
+name: "{issuer} · Property tax · {issued}"
+view: {kind: general, headline: amount}

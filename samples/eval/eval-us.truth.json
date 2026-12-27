@@ -1,0 +1,48 @@
+{
+ "doc_type": "bank-statement",
+ "institution": "Kestrel Federal Credit Union",
+ "account_last4": "5521",
+ "period": [
+  "2025-03-01",
+  "2025-03-31"
+ ],
+ "values": {
+  "opening_balance": "2450.10",
+  "closing_balance": "4474.75",
+  "total_debits": "1175.35",
+  "total_credits": "3200.00"
+ },
+ "transactions": [
+  [
+   "2025-03-03",
+   null,
+   "1600.00",
+   null
+  ],
+  [
+   "2025-03-05",
+   "900.00",
+   null,
+   null
+  ],
+  [
+   "2025-03-12",
+   "175.35",
+   null,
+   null
+  ],
+  [
+   "2025-03-17",
+   null,
+   "1600.00",
+   null
+  ],
+  [
+   "2025-03-28",
+   "100.00",
+   null,
+   null
+  ]
+ ],
+ "note": "Written by hand from make.sh before any reader ran. Amounts as decimals; rows are [date, debit, credit, balance]."
+}

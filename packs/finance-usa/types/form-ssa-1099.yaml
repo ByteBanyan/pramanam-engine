@@ -1,0 +1,17 @@
+id: form-ssa-1099
+label: Form SSA-1099
+category: income
+group: issuer
+year_by_name: true
+name: "Social Security · SSA-1099 · {period}"
+recognise:
+  about: The Social Security Administration's statement of benefits paid for a calendar year.
+  words: [ssa-1099, ssa1099, social security benefit statement, social security benefits, form ssa-1099]
+  titles: ["Form SSA-1099"]
+fields:
+  - {id: benefits_paid, label: Benefits paid (box 3), kind: money}
+  - {id: benefits_repaid, label: Benefits repaid (box 4), kind: money}
+  - {id: net_benefits, label: Net benefits (box 5), kind: money}
+  - {id: federal_tax_withheld, label: Federal income tax withheld (box 6), kind: money}
+law: [ss-and-ui]
+view: {kind: form, headline: net_benefits, whole: net_benefits, parts: [federal_tax_withheld]}

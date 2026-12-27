@@ -1,0 +1,2 @@
+# The domain's shared fields, in local words.
+- {id: tax_deducted, label: Income tax deducted, kind: money}

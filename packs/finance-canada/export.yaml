@@ -1,0 +1,5 @@
+# One folder per tax year, numbered category folders, named copies of the files.
+folder: "Pramanam · {period}"
+path: "{category.n} {category}/{document}"
+index: true
+figures: true

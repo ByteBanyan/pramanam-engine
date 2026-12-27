@@ -1,0 +1,20 @@
+id: itr-acknowledgement
+label: Income-tax return acknowledgement
+category: taxes-paid
+period_from: period.end
+year_by_name: true
+recognise:
+  about: The acknowledgement (ITR-V) of an income-tax return filed in India, showing the form, the assessment year and the filing date.
+  words: [itr-v, indian income tax return acknowledgement, acknowledgement number, assessment year, itr-1, itr-2, itr-3, date of filing]
+fields:
+  - {id: itr_form, label: Return form, kind: text}
+  - {id: filed_on, label: Filed on, kind: date}
+  - {id: residential_status, label: Residential status, kind: text}
+  - {id: total_income, label: Total income, kind: money}
+  - {id: acknowledgement_number, label: Acknowledgement number, kind: text}
+name: "ITR acknowledgement · {period}"
+notes: >-
+  The period is the financial year before the assessment year printed; give that year's dates.
+  residential_status is exactly as printed (Resident, Resident but Not Ordinarily Resident,
+  Non-resident), or leave it out when the form does not print it.
+view: {kind: tax-return, headline: total_income, steps: [total_income]}

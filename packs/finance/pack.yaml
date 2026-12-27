@@ -1,0 +1,9 @@
+# The finance domain: the vocabulary every country's finance pack shares. Internal to
+# ByteBanyan: never sold or loaded on its own, always bundled with an implementation.
+id: finance
+kind: domain
+name: Finance
+version: 2027.1.0
+format: 1
+summary: Categories, groups, shared fields and abstract document types for personal finance.
+signer: ByteBanyan

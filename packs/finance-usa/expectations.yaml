@@ -1,0 +1,52 @@
+- id: statements
+  title: Statements for the whole year
+  detail: For each account, the days of the year no statement covers (statements may be monthly, quarterly, yearly or for any range).
+  operator: coverage
+  type: bank-statement
+  per: account
+- id: payslips
+  title: A payslip for every month
+  detail: For each employer, months between the first and last payslip of the year that have none.
+  operator: each-interval
+  every: month
+  type: payslip
+  per: issuer
+- id: w2
+  title: A W-2 from each employer
+  detail: Each employer that paid wages in the year issues a Form W-2.
+  operator: one-per-period
+  type: w-2
+  per: issuer
+  when: payslip
+  law: [w2]
+- id: bank-1099-int
+  title: A 1099-INT from each bank
+  detail: Each bank that paid interest in the year issues a Form 1099-INT, usually from $10 of interest.
+  operator: one-per-period
+  type: 1099-int
+  per: issuer
+  when: bank-statement
+  law: [1099-int]
+- id: brokerage-1099
+  title: A consolidated 1099 from each brokerage
+  detail: Each brokerage with a statement in the year usually issues a consolidated 1099.
+  operator: one-per-period
+  type: form-1099-consolidated
+  per: issuer
+  when: brokerage-statement
+  law: [1099-div, 1099-b]
+- id: form-1098
+  title: A 1098 from each mortgage lender
+  detail: A mortgage lender that received mortgage interest generally issues a Form 1098.
+  operator: one-per-period
+  type: form-1098
+  per: issuer
+  when: mortgage-statement
+  law: [1098]
+- id: form-1040
+  title: Filed Form 1040
+  detail: The federal individual income tax return for the year, if filed.
+  operator: one-per-period
+  type: form-1040
+  per: period
+  law: [1040]

@@ -1,0 +1,8 @@
+- id: standard-deduction
+  title: Standard deduction (federal)
+  law: standard-deduction
+  values:
+    - {from: 2024-01-01, until: 2024-12-31, single: "14600", married_filing_jointly: "29200", head_of_household: "21900"}
+    - {from: 2025-01-01, until: 2025-12-31, single: "15750", married_filing_jointly: "31500", head_of_household: "23625"}
+    - {from: 2026-01-01, until: 2026-12-31, single: "16100", married_filing_jointly: "32200", head_of_household: "24150"}
+  status: reviewed 2026-12-21

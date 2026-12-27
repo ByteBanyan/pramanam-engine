@@ -1,0 +1,25 @@
+id: tis
+label: Taxpayer Information Summary (TIS)
+category: taxes-paid
+period_from: period.end
+year_by_name: true
+recognise:
+  about: >-
+    The Income Tax Department's short summary of the AIS for a financial year: one line per
+    information category, with the value reported and the value derived for the return.
+  words: [taxpayer information summary, tis, derived value, processed value, information category]
+fields:
+  - {id: pan, label: PAN, kind: text}
+  - {id: salary, label: Salary (derived), kind: money}
+  - {id: interest_savings, label: Interest from savings bank (derived), kind: money}
+  - {id: interest_deposits, label: Interest from deposits (derived), kind: money}
+  - {id: dividend, label: Dividend (derived), kind: money}
+  - {id: rent_received, label: Rent received (derived), kind: money}
+  - {id: securities_sold, label: Sale of securities and mutual fund units (derived), kind: money}
+name: "TIS · {period}"
+notes: >-
+  institution is the Income Tax Department. The page names the financial year and the
+  assessment year instead of printing dates: give null for period_from and period_to. Copy the
+  derived value of each information category, not the reported or processed value.
+law: [form-26as-ais]
+view: {kind: tax-return, headline: salary, steps: [salary, interest_savings, interest_deposits, dividend, rent_received, securities_sold]}

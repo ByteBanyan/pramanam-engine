@@ -1,0 +1,18 @@
+id: notice-of-assessment
+label: Notice of Assessment
+category: taxes-paid
+group: issuer
+period_from: period.end
+year_by_name: true
+name: "CRA · Notice of Assessment · {period}"
+recognise:
+  about: A CRA Notice of Assessment or Reassessment for a tax year.
+  words: [notice of assessment, notice of reassessment, canada revenue agency, cra, assessment date]
+  titles: ["Notice of Assessment"]
+fields:
+  - {id: tax_year, label: Tax year, kind: text}
+  - {id: assessed_income, label: Total income assessed, kind: money}
+  - {id: taxable_income, label: Taxable income, kind: money}
+  - {id: balance, label: Balance, kind: money}
+law: [noa]
+view: {kind: tax-return, headline: balance, steps: [assessed_income, taxable_income]}

@@ -1,0 +1,9 @@
+id: mf-cas
+label: Mutual fund statement
+category: investments
+period_from: period.end
+recognise:
+  about: A consolidated account statement of mutual fund holdings and transactions (CAMS, KFintech, NSDL, CDSL).
+  words: [consolidated account statement, cas, folio, nav, units, cams, kfintech]
+name: "{issuer} · Mutual fund statement · {period}"
+view: {kind: brokerage}

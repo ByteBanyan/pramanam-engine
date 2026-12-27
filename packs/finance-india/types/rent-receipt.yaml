@@ -1,0 +1,11 @@
+id: rent-receipt
+label: Rent receipt
+category: investments
+period_from: period.end
+recognise:
+  about: A receipt from a landlord for rent paid for a home.
+  words: [rent receipt, received from, towards rent, landlord]
+fields: [amount, {id: landlord_pan, label: Landlord PAN, kind: text}]
+name: "Rent receipt · {period}"
+law: [hra-exemption]
+view: {kind: general, headline: amount}

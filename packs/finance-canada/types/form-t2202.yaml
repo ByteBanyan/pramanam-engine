@@ -1,0 +1,17 @@
+id: t2202
+label: T2202 tuition certificate
+category: property-loans
+group: issuer
+period_from: period.end
+year_by_name: true
+name: "{issuer} · T2202 · {period}"
+recognise:
+  about: A T2202 Tuition and Enrolment Certificate.
+  words: [t2202, tuition and enrolment certificate, eligible tuition fees, months full-time, months part-time]
+  titles: ["Tuition and Enrolment Certificate", "T2202 Tuition and Enrolment Certificate", "T2202"]
+fields:
+  - {id: tuition_fees, label: Eligible tuition fees, kind: money}
+  - {id: months_full_time, label: Months full-time, kind: text}
+  - {id: months_part_time, label: Months part-time, kind: text}
+law: [t2202]
+view: {kind: form, headline: tuition_fees}

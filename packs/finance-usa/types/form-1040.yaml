@@ -1,0 +1,17 @@
+id: form-1040
+label: Form 1040
+category: taxes-paid
+year_by_name: true
+name: "Form 1040 · {period}"
+recognise:
+  about: The federal individual income tax return filed for a calendar year.
+  words: [form 1040, u.s. individual income tax return, 1040, adjusted gross income, total tax]
+  titles: ["Form 1040", "U.S. Individual Income Tax Return"]
+fields:
+  - {id: filing_status, label: Filing status, kind: text}
+  - {id: wages, label: Wages (line 1), kind: money}
+  - {id: adjusted_gross_income, label: Adjusted gross income (line 11), kind: money}
+  - {id: taxable_income, label: Taxable income (line 15), kind: money}
+  - {id: total_tax, label: Total tax (line 24), kind: money}
+law: [1040]
+view: {kind: tax-return, headline: total_tax, steps: [adjusted_gross_income, taxable_income, total_tax]}

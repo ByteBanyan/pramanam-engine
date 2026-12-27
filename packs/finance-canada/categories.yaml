@@ -1,0 +1,21 @@
+- id: income
+  label: Income
+  about: T4/T4A employment and pension income, EI and other income slips.
+- id: banking
+  label: Banking
+  about: Bank statements, interest records and savings or chequing account records.
+- id: investments
+  label: Investments & brokerage
+  about: Brokerage and precious metals statements, T5/T3/T5008 slips and investment income.
+- id: retirement
+  label: Retirement & savings plans
+  about: RRSP, TFSA, RRIF, FHSA, RESP and pension statements and contribution receipts.
+- id: taxes-paid
+  label: Taxes & filing
+  about: Notice of Assessment, tax returns, instalments and CRA correspondence.
+- id: property-loans
+  label: Property & loans
+  about: Mortgage statements, property tax records and tuition or education receipts.
+- id: bills
+  label: Bills & receipts
+  about: Invoices, utility bills and receipts worth keeping.

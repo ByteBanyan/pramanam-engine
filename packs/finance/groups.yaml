@@ -1,0 +1,14 @@
+# Things many documents over time are about. A type joins a group; documents of one group
+# member are shown together inside each period.
+- id: account
+  label: Accounts
+  key: [issuer, account_last4]
+  title: "{issuer} ••{account_last4}"
+- id: employer
+  label: Employers
+  key: [issuer]
+  title: "{issuer}"
+- id: policy
+  label: Policies
+  key: [issuer, policy_number]
+  title: "{issuer} · {policy_number}"

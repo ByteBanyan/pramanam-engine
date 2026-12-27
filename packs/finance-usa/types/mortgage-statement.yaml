@@ -1,0 +1,14 @@
+id: mortgage-statement
+label: Mortgage statement
+category: property-loans
+any_country: true
+group: account
+period_from: period.end
+name: "{issuer} · Mortgage statement · ••{account_last4} · {period}"
+recognise:
+  about: A lender's statement for an individual home mortgage loan, for any period.
+  words: [mortgage statement, home loan statement, loan statement, escrow, principal balance]
+  titles: [Mortgage Statement]
+fields:
+  - {id: loan_balance, label: Loan balance, kind: money}
+view: {kind: general, headline: loan_balance}

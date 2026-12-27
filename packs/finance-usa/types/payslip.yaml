@@ -1,0 +1,10 @@
+id: payslip
+label: Payslip
+recognise:
+  about: An employer's statement of pay for one pay period.
+  words: [pay stub, earnings statement, pay period, pay date, year to date, federal withholding]
+  titles: [Earnings Statement, Pay Statement, Pay Stub]
+name: "{issuer} · Payslip · {period}"
+notes: >-
+  The period is the pay period. Give this pay period's amounts, never the year-to-date column.
+  tax_deducted is federal income tax withheld this period.

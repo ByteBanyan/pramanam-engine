@@ -1,0 +1,9 @@
+id: payslip
+label: Payslip
+abstract: true
+category: income
+any_country: true
+group: employer
+period_from: period.end
+fields: [gross_pay, net_pay, tax_deducted]
+view: {kind: payslip, headline: net_pay, whole: gross_pay, parts: [tax_deducted], rest: net_pay}

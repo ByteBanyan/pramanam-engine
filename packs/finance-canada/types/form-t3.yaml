@@ -1,0 +1,20 @@
+id: t3
+label: T3 slip
+category: investments
+group: account
+period_from: period.end
+year_by_name: true
+name: "{issuer} · T3 · ••{account_last4} · {period}"
+recognise:
+  about: A Statement of Trust Income Allocations and Designations (T3 slip).
+  words: [t3, statement of trust income allocations and designations, trust income]
+  titles: ["Statement of Trust Income Allocations and Designations", "T3 Statement of Trust Income"]
+fields:
+  - {id: capital_gains, label: Capital gains (box 21), kind: money}
+  - {id: eligible_dividends, label: Actual amount of eligible dividends (box 49), kind: money}
+  - {id: other_dividends, label: Actual amount of dividends other than eligible (box 23), kind: money}
+  - {id: other_income, label: Other income (box 26), kind: money}
+  - {id: foreign_income, label: Foreign non-business income (box 25), kind: money}
+  - {id: foreign_tax_paid, label: Foreign non-business income tax paid (box 34), kind: money}
+law: [t3]
+view: {kind: form}

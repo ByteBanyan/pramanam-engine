@@ -1,0 +1,12 @@
+id: finance-usa
+kind: implementation
+extends: finance
+name: Finance · USA
+country: US
+version: 2026.1.0
+format: 1
+summary: >-
+  For a US individual filer: W-2s, 1099s, bank, brokerage and precious metals statements,
+  retirement account statements including IRA and Roth variants, Form 1098 and Form 1040, filed
+  by tax year.
+signer: ByteBanyan

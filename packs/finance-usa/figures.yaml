@@ -1,0 +1,64 @@
+- id: wages
+  title: Wages (W-2, box 1)
+  detail: Wages, tips and other compensation reported on Form W-2.
+  operator: sum-field
+  types: [w-2]
+  field: wages
+  law: [w2]
+- id: interest-income
+  title: Interest income (1099-INT)
+  detail: Interest income reported on Form 1099-INT and consolidated 1099s, kept apart.
+  operator: sum-field
+  types: [1099-int, form-1099-consolidated]
+  field: interest_income
+  by: type
+  law: [1099-int]
+- id: dividends
+  title: Ordinary dividends (1099-DIV)
+  detail: Ordinary dividends reported on Form 1099-DIV and consolidated 1099s, kept apart.
+  operator: sum-field
+  types: [1099-div, form-1099-consolidated]
+  field: ordinary_dividends
+  law: [1099-div]
+- id: capital-gain
+  title: Capital gain or loss (1099-B)
+  detail: Gain or loss printed on Form 1099-B and consolidated 1099s, kept apart.
+  operator: sum-field
+  types: [1099-b, form-1099-consolidated]
+  field: gain_loss
+  law: [1099-b]
+- id: retirement-distributions
+  title: Retirement distributions (1099-R)
+  detail: Gross distributions reported on Form 1099-R.
+  operator: sum-field
+  types: [form-1099-r]
+  field: gross_distribution
+  law: [1099-r]
+- id: federal-tax-withheld
+  title: Federal income tax withheld
+  detail: Federal income tax withheld, kept apart by document type because the same income may appear on several forms.
+  operator: sum-field
+  types: [w-2, 1099-int, 1099-div, 1099-b, form-1099-r, form-1099-nec, form-1099-misc, form-1099-g, form-ssa-1099, form-1099-consolidated]
+  field: federal_tax_withheld
+  by: type
+- id: mortgage-interest
+  title: Mortgage interest paid (1098)
+  detail: Mortgage interest received by the lender, as reported on Form 1098.
+  operator: sum-field
+  types: [form-1098]
+  field: mortgage_interest
+  law: [1098]
+- id: ira-contributions
+  title: Traditional IRA contributions (5498, box 1)
+  detail: Regular IRA contributions reported on Form 5498.
+  operator: sum-field
+  types: [form-5498]
+  field: regular_contributions
+  law: [5498, retirement-accounts]
+- id: roth-ira-contributions
+  title: Roth IRA contributions (5498, box 10)
+  detail: Roth IRA contributions reported on Form 5498.
+  operator: sum-field
+  types: [form-5498]
+  field: roth_contributions
+  law: [5498, retirement-accounts]
