@@ -1241,6 +1241,15 @@ mod tests {
         cells.map(|c| c.text() + "\n").collect()
     }
 
+    /// Whether `s` holds `what`: a number as a whole, not by chance inside a made-up one.
+    fn holds(s: &str, what: &str) -> bool {
+        if what.chars().all(|c| c.is_ascii_digit()) {
+            tokens(s).iter().any(|t| t.2 == what)
+        } else {
+            s.contains(what)
+        }
+    }
+
     fn one_line(cells: &[&str]) -> Vec<PageText> {
         let cells = cells
             .iter()
@@ -1281,10 +1290,20 @@ mod tests {
                 assert!(s.contains(kept), "{kept} in {s}");
             }
             for gone in [
-                "Aranya", "Asha", "Rao", "4321", "ARNY", "Sundar", "Employer", "85,000", "71,218",
-                "2024", "Rent",
+                "Aranya",
+                "Asha",
+                "Rao",
+                "4321",
+                "XXXXXXXX4321",
+                "ARNY",
+                "Sundar",
+                "Employer",
+                "85,000",
+                "71,218",
+                "2024",
+                "Rent",
             ] {
-                assert!(!s.contains(gone), "{gone} in {s}");
+                assert!(!holds(&s, gone), "{gone} in {s}");
             }
             assert_eq!(t.document_type, "bank-statement");
         }
@@ -1364,7 +1383,7 @@ mod tests {
         ]));
         let s = text(&t);
         for gone in ["Bill", "Grant", "Price", "Rose", "Mark", "Amount"] {
-            assert!(!s.contains(gone), "{gone} in {s}");
+            assert!(!holds(&s, gone), "{gone} in {s}");
         }
         assert!(s.contains("Name:"));
     }
@@ -1381,7 +1400,7 @@ mod tests {
             for gone in [
                 "someone", "ABCDE", "1234F", "1984", "17/08", "realsite", "98765", "43210", "2025",
             ] {
-                assert!(!s.contains(gone), "{gone} in {s}");
+                assert!(!holds(&s, gone), "{gone} in {s}");
             }
             assert!(s.contains("name@example.com") && s.contains("PAN:"));
         }
@@ -1417,7 +1436,7 @@ mod tests {
                                 && !year
                                 && !["1098", "1099", "5498", "1040", "5008"].contains(&&*w)
                             {
-                                assert!(!s.contains(&w), "{name}: {w}");
+                                assert!(!holds(&s, &w), "{name}: {w}");
                             }
                         }
                     }
