@@ -85,7 +85,7 @@ TY 2024  Filed Form 1040: The federal individual income tax return for the year,
 |---|---|---|
 | Models run on | The graphics chip (Metal) | The processor. With a graphics card, try `./runtime/fetch-llama.sh --vulkan` |
 | Scans | macOS Vision gets the text, then the model reads it | The model reads the picture of the page. Its values are found, but not every word is searchable |
-| Saved passwords | Keychain | Windows Credential Manager, or the Secret Service on Linux (GNOME Keyring, KWallet) |
+| Saved passwords | Keychain | Windows Credential Manager, or the Secret Service on Linux (GNOME Keyring, KWallet). Without one, everything else still works |
 
 Every change is built and tested on all three. Those tests don't run the models, which so far have been used
 only on Macs. If you try them on Windows or Linux, please
