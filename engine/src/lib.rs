@@ -35,6 +35,7 @@ pub mod models;
 pub mod naming;
 pub mod pack;
 pub mod pdf;
+pub mod platform;
 pub mod provenance;
 pub mod read;
 pub mod schema;
@@ -47,3 +48,5 @@ pub mod twin;
 pub mod unlock;
 pub mod vault;
 pub mod vision;
+#[cfg(windows)]
+mod win;

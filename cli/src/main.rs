@@ -11,6 +11,7 @@ use pramanam_engine::ingest::{Limits, Report};
 use pramanam_engine::library::Readers;
 use pramanam_engine::llama::Bundled;
 use pramanam_engine::models::{EMBEDDER, ModelSpec, ModelState, Models, READER};
+use pramanam_engine::platform;
 use pramanam_engine::secrets::KeychainSecrets;
 use pramanam_engine::sniff::FileKind;
 use pramanam_engine::vault::{DerivationKind, FileEntry, Vault};
@@ -398,7 +399,9 @@ fn contribute(file: &Path, doc_type: Option<&str>, out: &Path) -> Result<()> {
     let page = private.path().join("check-the-twin.html");
     std::fs::write(&page, twin::preview(&t, &images))?;
     println!("Opening the twin beside your document: {}", page.display());
-    let _ = std::process::Command::new("open").arg(&page).status();
+    if !platform::open(&page) {
+        println!("It did not open by itself: open that file in your browser.");
+    }
     println!("Black words were kept from your document. Green ones are made up.");
     print!("Is everything real gone? Type yes to save the twin: ");
     std::io::stdout().flush()?;
@@ -429,11 +432,11 @@ fn contribute(file: &Path, doc_type: Option<&str>, out: &Path) -> Result<()> {
     let mut answer = String::new();
     std::io::stdin().read_line(&mut answer)?;
     if answer.trim().eq_ignore_ascii_case("yes") {
-        let open = |args: &[&std::ffi::OsStr]| {
-            let _ = std::process::Command::new("open").args(args).status();
-        };
-        open(&["-R".as_ref(), saved.as_os_str()]);
-        open(&[format!("{DATASET}/upload/main/layouts").as_ref()]);
+        let upload = format!("{DATASET}/upload/main/layouts");
+        platform::reveal(&saved);
+        if !platform::open(&upload) {
+            println!("Open {upload} in your browser.");
+        }
         println!("Drag the file onto the page, choose to open a pull request, and submit.");
     }
     Ok(())
@@ -631,7 +634,7 @@ fn engines(fetch: bool) -> Result<()> {
         "OCR      {}",
         match pramanam_engine::vision::locate_helper() {
             Some(p) => format!("macOS Vision ({})", p.display()),
-            None => "not available".to_owned(),
+            None => "no macOS Vision here; the reading model reads scans".to_owned(),
         }
     );
     println!(

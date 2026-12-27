@@ -687,6 +687,7 @@ fn read_law(text: &str, origin: &str) -> Result<LawNote, PackError> {
             format!("law note {why} (it starts with YAML between --- lines)"),
         )
     };
+    let text = text.replace("\r\n", "\n");
     let rest = text
         .strip_prefix("---\n")
         .ok_or_else(|| bad("has no front matter"))?;

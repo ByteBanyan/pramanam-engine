@@ -1,20 +1,30 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, windows-linux]
   pull_request:
 permissions:
   contents: read
 jobs:
   test:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     env:
       RUSTUP_TOOLCHAIN: "1.88.0" # the oldest Rust the README promises
     steps:
       - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libdbus-1-dev pkg-config
       - run: rustup toolchain install 1.88.0 --profile minimal --component clippy,rustfmt
       - run: ./runtime/fetch-pdfium.sh
+      - run: ./runtime/fetch-llama.sh # also checks that the server starts here
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      - run: cargo test --workspace --no-fail-fast
       - run: cargo run -p pramanam-cli -- packs check packs

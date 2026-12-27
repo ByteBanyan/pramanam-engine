@@ -23,7 +23,11 @@ impl Memory {
         {
             Self::from_meminfo(&std::fs::read_to_string("/proc/meminfo").ok()?)
         }
-        #[cfg(not(any(target_os = "macos", target_os = "linux")))]
+        #[cfg(windows)]
+        {
+            crate::win::memory().map(|(total, available)| Self { total, available })
+        }
+        #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
         {
             None
         }
@@ -83,7 +87,7 @@ mod tests {
         );
     }
 
-    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
     #[test]
     fn this_computer_says_how_much_is_left() {
         let m = Memory::now().unwrap();

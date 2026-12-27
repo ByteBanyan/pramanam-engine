@@ -18,7 +18,11 @@ use crate::memory::Memory;
 use crate::models::{ModelSpec, Models};
 use crate::provenance::{EngineKind, ModelRef};
 
-const SERVER: &str = "llama-server";
+const SERVER: &str = if cfg!(windows) {
+    "llama-server.exe"
+} else {
+    "llama-server"
+};
 
 /// `llama-server`: `PRAMANAM_LLAMA` (the binary or its folder), the app's resources, or
 /// `runtime/bin/llama/<platform>` in a development checkout.
@@ -38,8 +42,12 @@ pub fn locate_server() -> Option<PathBuf> {
         dirs.push(exe_dir.join("../Resources/llama"));
         dirs.push(exe_dir.join("llama"));
     }
-    if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
-        dirs.push(Path::new(env!("CARGO_MANIFEST_DIR")).join("../runtime/bin/llama/mac-arm64"));
+    if let Some(platform) = crate::platform::runtime_folder() {
+        dirs.push(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../runtime/bin/llama")
+                .join(platform),
+        );
     }
     dirs.into_iter()
         .map(|d| d.join(SERVER))
@@ -91,7 +99,7 @@ struct Running {
     /// Requests sent to it since it started.
     requests: u32,
     /// Stops the server if this app ends without stopping it (a crash or force quit).
-    watchdog: Option<Child>,
+    watchdog: Option<Watchdog>,
     port: u16,
     token: String,
     last_used: Instant,
@@ -100,6 +108,7 @@ struct Running {
 impl Running {
     /// Stop the server, and its watchdog first (so it never signals a reused process id).
     fn end(&mut self) {
+        #[cfg(unix)]
         if let Some(mut w) = self.watchdog.take() {
             let _ = w.kill();
             let _ = w.wait();
@@ -109,11 +118,17 @@ impl Running {
     }
 }
 
+#[cfg(unix)]
+type Watchdog = Child;
+#[cfg(windows)]
+type Watchdog = std::os::windows::io::OwnedHandle;
+
 /// A small process that stops the server if this app ends without stopping it (a crash or a
 /// force quit): it checks every two seconds that the app is alive. The app stops the server
 /// itself on a normal quit.
 #[cfg(unix)]
-fn watchdog(server: u32) -> Option<Child> {
+fn watchdog(server: &Child) -> Option<Watchdog> {
+    let server = server.id();
     let app = std::process::id();
     Command::new("/bin/sh")
         .arg("-c")
@@ -129,9 +144,12 @@ fn watchdog(server: u32) -> Option<Child> {
         .ok()
 }
 
-#[cfg(not(unix))]
-fn watchdog(_server: u32) -> Option<Child> {
-    None
+/// Windows ends the server itself when this app ends, however it ends.
+#[cfg(windows)]
+fn watchdog(server: &Child) -> Option<Watchdog> {
+    crate::win::end_with_us(server)
+        .map_err(|e| log::warn!("llama: no watchdog: {e}"))
+        .ok()
 }
 
 /// The bundled engine for one model.
@@ -364,7 +382,7 @@ impl Bundled {
         let _ = std::fs::remove_file(&key_file);
         ready?;
         log::info!("llama: ready in {} ms", started.elapsed().as_millis());
-        let watchdog = watchdog(child.id());
+        let watchdog = watchdog(&child);
         *guard = Some(Running {
             child,
             requests: 1,

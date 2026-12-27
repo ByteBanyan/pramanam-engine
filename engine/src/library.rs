@@ -2150,6 +2150,14 @@ impl Vault {
         for h in &added {
             let path = self.store().path_of(h);
             if path.exists() {
+                // Stored files are read-only, and Windows won't delete one that is.
+                #[cfg(windows)]
+                {
+                    let mut p = std::fs::metadata(&path)?.permissions();
+                    #[allow(clippy::permissions_set_readonly_false)] // Windows only: no such risk.
+                    p.set_readonly(false);
+                    std::fs::set_permissions(&path, p)?;
+                }
                 std::fs::remove_file(path)?;
             }
         }

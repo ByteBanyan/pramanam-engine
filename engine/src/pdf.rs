@@ -451,7 +451,7 @@ pub fn build_of(lib: &Path) -> Option<String> {
 /// Where to find the PDFium library, in order:
 /// 1. `PRAMANAM_PDFIUM` (the library file or its folder);
 /// 2. beside the executable, or in the macOS bundle's `Resources`;
-/// 3. the development copy under `runtime/bin/pdfium/<platform>/lib`.
+/// 3. the development copy under `runtime/bin/pdfium/<platform>/` (`bin` on Windows, else `lib`).
 pub fn locate_library() -> Option<PathBuf> {
     let mut dirs: Vec<PathBuf> = Vec::new();
     if let Some(p) = std::env::var_os("PRAMANAM_PDFIUM").map(PathBuf::from) {
@@ -469,25 +469,17 @@ pub fn locate_library() -> Option<PathBuf> {
         dirs.push(exe_dir.join("../Resources"));
         dirs.push(exe_dir.join("../Resources/pdfium/lib"));
     }
-    if let Some(platform) = dev_platform() {
+    if let Some(platform) = crate::platform::runtime_folder() {
         dirs.push(
             Path::new(env!("CARGO_MANIFEST_DIR"))
                 .join("../runtime/bin/pdfium")
                 .join(platform)
-                .join("lib"),
+                .join(if cfg!(windows) { "bin" } else { "lib" }),
         );
     }
     dirs.into_iter()
         .map(|d| Pdfium::pdfium_platform_library_name_at_path(&d))
         .find(|p| p.is_file())
-}
-
-fn dev_platform() -> Option<&'static str> {
-    if cfg!(all(target_os = "macos", target_arch = "aarch64")) {
-        Some("mac-arm64")
-    } else {
-        None
-    }
 }
 
 /// A block of a simple text report written by [`Pdf::write_report`].

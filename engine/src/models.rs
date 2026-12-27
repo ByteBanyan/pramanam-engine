@@ -202,14 +202,14 @@ fn hub_dir(home: &Path) -> PathBuf {
 
 impl Models {
     /// Shared by the app and the CLI, outside any vault. The notes are in the app's data folder
-    /// (on macOS `~/Library/Application Support/com.bytebanyan.pramanam-engine/models`, elsewhere
-    /// `$XDG_DATA_HOME` or `~/.local/share`), the models in the Hugging Face cache. With
+    /// (on macOS `~/Library/Application Support/com.bytebanyan.pramanam-engine/models`, on Windows
+    /// `%LOCALAPPDATA%`, elsewhere `$XDG_DATA_HOME` or `~/.local/share`), the models in the Hugging Face cache. With
     /// `PRAMANAM_MODELS` set, everything is kept in that folder.
     pub fn standard() -> Option<Self> {
         if let Some(p) = std::env::var_os("PRAMANAM_MODELS") {
             return Some(Self::new(PathBuf::from(p)));
         }
-        let home = PathBuf::from(std::env::var_os("HOME")?);
+        let home = crate::platform::home()?;
         Some(Self {
             dir: Self::default_dir()?,
             hub: hub_dir(&home),
@@ -221,15 +221,7 @@ impl Models {
         if let Some(p) = std::env::var_os("PRAMANAM_MODELS") {
             return Some(PathBuf::from(p));
         }
-        let home = PathBuf::from(std::env::var_os("HOME")?);
-        let base = if cfg!(target_os = "macos") {
-            home.join("Library/Application Support")
-        } else {
-            std::env::var_os("XDG_DATA_HOME")
-                .map(PathBuf::from)
-                .unwrap_or_else(|| home.join(".local/share"))
-        };
-        Some(base.join("com.bytebanyan.pramanam-engine/models"))
+        Some(crate::platform::data_folder()?.join("com.bytebanyan.pramanam-engine/models"))
     }
 
     /// Everything in one folder.
@@ -489,6 +481,12 @@ impl Models {
         #[cfg(unix)]
         if fs::symlink_metadata(&named).is_err() {
             std::os::unix::fs::symlink(Path::new("../../blobs").join(f.sha256), &named)?;
+        }
+        // Windows keeps symbolic links for administrators. A second name for the same file needs
+        // no rights; without it the model still works here, only other tools won't find it.
+        #[cfg(windows)]
+        if !named.exists() {
+            let _ = fs::hard_link(&blob, &named);
         }
         Ok(blob)
     }

@@ -1,0 +1,5 @@
+# The same bytes on every system.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
