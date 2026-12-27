@@ -6,7 +6,7 @@
 ![Platform: macOS on Apple Silicon](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-lightgrey.svg)
 [![Runs on llama.cpp](https://img.shields.io/badge/runs%20on-llama.cpp-black.svg)](https://github.com/ggml-org/llama.cpp)
 [![Models from Hugging Face](https://img.shields.io/badge/models-Hugging%20Face-ffcc4d.svg)](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF)
-[![ByteBanyan Labs](https://img.shields.io/badge/ByteBanyan-Labs-2e7d32.svg)](https://bytebanyan.com/labs/)
+[![ByteBanyan Labs](https://img.shields.io/badge/ByteBanyan-Labs-2e7d32.svg)](https://bytebanyan.com/research/)
 
 *Your documents, understood. Your taxes, evidenced.*
 
@@ -139,9 +139,8 @@ A bank we don't know or a form that changed this year is the most useful thing y
 
 ## Pramanam, the app
 
-[Pramanam](https://pramanam.bytebanyan.com) for Mac is ByteBanyan's own product. It has its own code and
-releases, and is not part of this repository. The Apache licence covers this code, not the Pramanam or
-ByteBanyan names and logos.
+This engine was built for [Pramanam](https://pramanam.bytebanyan.com), ByteBanyan's Mac app. Its core
+intelligence is contributed here as open source.
 
 ## Citation
 
@@ -159,4 +158,4 @@ ByteBanyan names and logos.
 
 Apache-2.0. See [LICENSE](LICENSE).
 
-Built by [ByteBanyan Labs](https://bytebanyan.com/labs/).
+Built by [ByteBanyan Labs](https://bytebanyan.com/research/).
