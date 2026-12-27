@@ -1,0 +1,177 @@
+# Words any statement or form prints, kept as they are in a layout twin. One phrase a line.
+# A phrase of two or more words is kept wherever it appears. A single word is kept only when it
+# stands alone (a column heading, a label before a colon), so "Bill Grant" is never kept.
+# Never add a name, a bank, an employer or a place.
+statement of account
+account statement
+bank statement
+statement period
+statement date
+statement summary
+account summary
+account holder
+account holder name
+account name
+account number
+account no
+a/c no
+account type
+account details
+customer id
+customer name
+customer number
+customer
+branch
+branch name
+branch code
+ifsc
+ifsc code
+micr code
+swift code
+currency
+nomination
+address
+name
+period
+from
+to
+date
+dates
+txn
+txn date
+transaction date
+transaction
+transactions
+transaction details
+posting date
+value date
+value
+description
+details
+particulars
+narration
+remarks
+reference
+reference no
+ref no
+cheque no
+chq no
+chq
+chq/ref no
+check number
+sl
+sl no
+s no
+no
+debit
+debits
+credit
+credits
+withdrawal
+withdrawals
+withdrawal amt
+deposit
+deposits
+deposit amt
+amt
+amount
+balance
+running balance
+opening balance
+opening bal
+closing balance
+closing bal
+available balance
+balance forward
+balance brought forward
+balance carried forward
+total debits
+total credits
+total withdrawal
+total withdrawals
+total deposit
+total deposits
+total
+totals
+subtotal
+interest rate
+rate of interest
+interest
+principal
+fees
+charges
+tax
+taxes
+quantity
+price
+units
+nav
+folio no
+isin
+security
+symbol
+date of birth
+date of issue
+due date
+payment due date
+minimum payment
+credit limit
+invoice no
+invoice date
+certificate no
+page
+continued on next page
+end of statement
+this is a computer generated statement
+this is a computer generated document
+specimen
+synthetic, not a real document
+not a real document
+synthetic statement for testing
+synthetic certificate for testing
+synthetic document for testing
+earnings statement
+pay statement
+pay period
+pay date
+employee
+employer
+employee id
+employee code
+name of the employee
+name and address of the employer
+designation
+department
+basic pay
+basic
+allowances
+earnings
+deductions
+gross pay
+gross salary
+gross earnings
+net pay
+total deductions
+federal withholding
+state withholding
+income tax
+provident fund
+professional tax
+pan
+tan
+tan of the deductor
+ein
+assessment year
+financial year
+tax year
+for calendar year
+period with the employer
+total tax deducted
+part a
+part b
+copy a
+copy b
+copy c
+payer
+recipient
+omb no

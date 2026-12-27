@@ -76,6 +76,14 @@ enum Command {
     Index,
     /// Ask a question about your documents; the answer cites them.
     Ask { question: String },
+    /// Make a layout twin of a PDF to contribute: the same layout with made-up values. You check
+    /// it beside the original first. Nothing is sent.
+    Contribute {
+        file: PathBuf,
+        /// Folder to save the twin in.
+        #[arg(long, default_value = ".")]
+        out: PathBuf,
+    },
     /// Packs (domain knowledge): list the installed ones, or check a folder of them.
     Packs {
         #[command(subcommand)]
@@ -120,6 +128,10 @@ fn main() -> Result<()> {
     }
     if let Command::Packs { cmd } = cli.command {
         return packs_cmd(cmd);
+    }
+
+    if let Command::Contribute { file, out } = cli.command {
+        return contribute(&file, &out);
     }
 
     let Some(dir) = cli.vault else {
@@ -276,7 +288,10 @@ fn main() -> Result<()> {
                 println!("[{}] {}{page}", s.n, s.name);
             }
         }
-        Command::Passwords(_) | Command::Engines { .. } | Command::Packs { .. } => {
+        Command::Passwords(_)
+        | Command::Engines { .. }
+        | Command::Packs { .. }
+        | Command::Contribute { .. } => {
             unreachable!("handled above")
         }
     }
@@ -314,6 +329,62 @@ fn show(vault: &Vault, id: &str) -> Result<()> {
             println!("{}", r.join(" | "));
         }
     }
+    Ok(())
+}
+
+/// Make a twin, show it beside the original, and save it only when the user says so.
+fn contribute(file: &Path, out: &Path) -> Result<()> {
+    use pramanam_engine::{pdf::Pdf, twin};
+    use std::io::Write;
+
+    let bytes = std::fs::read(file).with_context(|| format!("cannot read {}", file.display()))?;
+    let pdf = Pdf::get()?;
+    if pdf.lock_state(&bytes)? == pramanam_engine::pdf::LockState::Locked {
+        bail!("this PDF is locked; save a copy without its password first");
+    }
+    let pages = pdf.text_pages(&bytes)?;
+    let t = twin::make(&pages, &packs(), &Default::default())?;
+    let images = (0..t.pages.len())
+        .map(|i| pdf.render_png(&bytes, i as u32, 1000))
+        .collect::<Result<Vec<_>, _>>()?;
+
+    // The preview holds the original: a private folder, gone when this function ends.
+    const PREVIEW: &str = "pramanam-twin-";
+    // One left by a run that was interrupted.
+    for e in std::fs::read_dir(std::env::temp_dir())?.flatten() {
+        if e.file_name().to_string_lossy().starts_with(PREVIEW) {
+            let _ = std::fs::remove_dir_all(e.path());
+        }
+    }
+    let private = tempfile::Builder::new().prefix(PREVIEW).tempdir()?;
+    #[cfg(unix)]
+    std::fs::set_permissions(
+        private.path(),
+        std::os::unix::fs::PermissionsExt::from_mode(0o700),
+    )?;
+    let page = private.path().join("check-the-twin.html");
+    std::fs::write(&page, twin::preview(&t, &images))?;
+    println!("Opening the twin beside your document: {}", page.display());
+    let _ = std::process::Command::new("open").arg(&page).status();
+    println!("Black words were kept from your document. Green ones are made up.");
+    print!("Is everything real gone? Type yes to save the twin: ");
+    std::io::stdout().flush()?;
+    let mut answer = String::new();
+    std::io::stdin().read_line(&mut answer)?;
+    if !answer.trim().eq_ignore_ascii_case("yes") {
+        println!("Nothing was saved.");
+        return Ok(());
+    }
+
+    std::fs::create_dir_all(out)?;
+    let mut f = tempfile::Builder::new()
+        .prefix(&format!("{}-", t.document_type))
+        .suffix(".json")
+        .rand_bytes(8)
+        .tempfile_in(out)?;
+    serde_json::to_writer_pretty(&mut f, &t)?;
+    let (_, saved) = f.keep()?;
+    println!("Saved {}. Nothing was sent.", saved.display());
     Ok(())
 }
 

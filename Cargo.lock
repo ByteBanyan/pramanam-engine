@@ -1135,6 +1135,8 @@ dependencies = [
  "clap",
  "pramanam-engine",
  "rpassword",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

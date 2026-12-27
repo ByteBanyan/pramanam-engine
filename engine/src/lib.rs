@@ -43,6 +43,7 @@ pub mod secrets;
 pub mod sniff;
 pub mod store;
 pub mod taxyear;
+pub mod twin;
 pub mod unlock;
 pub mod vault;
 pub mod vision;
