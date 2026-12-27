@@ -15,7 +15,7 @@ use base64::Engine as _;
 use chrono::{Datelike, NaiveDate};
 use regex::Regex;
 use rust_decimal::Decimal;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::pack::Packs;
 use crate::pdf::PageText;
@@ -40,7 +40,7 @@ pub enum TwinError {
 }
 
 /// What a piece of text is.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Part {
     /// Printed on the form, kept.
@@ -53,13 +53,15 @@ pub enum Part {
     Contact,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Piece {
     pub kind: Part,
     pub text: String,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct TwinCell {
     pub x0: f32,
     pub x1: f32,
@@ -72,14 +74,16 @@ impl TwinCell {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct TwinLine {
     pub top: f32,
     pub bottom: f32,
     pub cells: Vec<TwinCell>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct TwinPage {
     pub width: f32,
     pub height: f32,
@@ -87,21 +91,23 @@ pub struct TwinPage {
 }
 
 /// One row of a statement, with the values made for it.
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct TwinRow {
     /// Page and line it is on, both from 1.
     pub page: usize,
     pub line: usize,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub debit: Option<Decimal>,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub credit: Option<Decimal>,
     pub balance: Decimal,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Twin {
-    pub format: &'static str,
+    pub format: String,
     /// Always true: no value in it is anyone's.
     pub made_up: bool,
     pub document_type: String,
@@ -513,7 +519,8 @@ impl Maker<'_> {
             if y != 0 && y < newest - 10 {
                 // A birth date, or another date about the person: nothing of it stays.
                 let ny = y - self.years_back - self.rng.between(0, 6) as i32;
-                let nm = self.rng.between(1, 12);
+                // Never the month it was, so never the birthday either.
+                let nm = (m - 1 + self.rng.between(1, 11)) % 12 + 1;
                 let nd = if d == 0 { 0 } else { self.rng.between(1, 28) };
                 self.days.insert((y, m, d), (ny, nm, nd));
             } else {
@@ -1052,7 +1059,7 @@ fn attempt(
         });
     }
     let twin = Twin {
-        format: FORMAT,
+        format: FORMAT.to_owned(),
         made_up: true,
         document_type: r.doc_type.as_str().to_owned(),
         country: r.jurisdiction.map(|j| j.as_str().to_owned()),
@@ -1076,6 +1083,85 @@ fn comes_back(t: &Twin, gone: &HashSet<String>) -> bool {
                     || tokens(&p.text).iter().any(|t| gone.contains(&t.2))
             })
         })
+}
+
+/// What is wrong with a twin someone offers, judged without its original: kept words that no
+/// form is known to print, made-up words that this program does not make, and anything that is
+/// not in the format. Empty when it looks as if [`make`] made it. Numbers can't be judged.
+pub fn check(json: &str, packs: &Packs) -> Vec<String> {
+    let t: Twin = match serde_json::from_str(json) {
+        Ok(t) => t,
+        Err(e) => return vec![format!("not a layout twin: {e}")],
+    };
+    let mut out = Vec::new();
+    if t.format != FORMAT || !t.made_up {
+        out.push(format!("not {FORMAT}, or not marked as made up"));
+    }
+    let plain = |s: &str| {
+        s.len() <= 40
+            && s.chars()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+    };
+    if !plain(&t.document_type) {
+        out.push("document_type is not a type id".to_owned());
+    }
+    if t.country
+        .as_ref()
+        .is_some_and(|c| Jurisdiction::from_id(c).is_none())
+    {
+        out.push("country is not one the packs know".to_owned());
+    }
+    if t.pages.len() > MAX_PAGES {
+        out.push(format!("more than {MAX_PAGES} pages"));
+    }
+    let phrases = Phrases::new(packs);
+    for (pi, p) in t.pages.iter().enumerate() {
+        for (li, l) in p.lines.iter().enumerate() {
+            let at = format!("page {}, line {}", pi + 1, li + 1);
+            for c in &l.cells {
+                let text = c.text();
+                // Dates are looked at with their pieces, as when the twin was made.
+                let (mut spans, mut taken, mut i) = (Vec::new(), Vec::new(), 0);
+                for piece in &c.pieces {
+                    let end = i + piece.text.len();
+                    if piece.kind == Part::Kept {
+                        spans.push((i, end));
+                    } else {
+                        taken.push((i, end));
+                    }
+                    i = end;
+                }
+                let kept = phrases.kept(&text, &taken);
+                for (a, b, w) in tokens(&text) {
+                    if spans.iter().any(|s| s.0 <= a && b <= s.1)
+                        && !kept.iter().any(|k| k.0 <= a && b <= k.1)
+                    {
+                        out.push(format!("{at}: \u{201c}{w}\u{201d} is marked as kept, but no form is known to print it there"));
+                    }
+                }
+                for piece in &c.pieces {
+                    let s = piece.text.as_str();
+                    let ok = match piece.kind {
+                        Part::Kept => true,
+                        Part::Word => s.chars().count() <= 2 || POOL.contains(&&*s.to_lowercase()),
+                        Part::Contact => ["name@example.com", "www.example.com"].contains(&s),
+                        Part::Amount => s.chars().all(|c| c.is_ascii_digit() || ",.".contains(c)),
+                        Part::Year => s.chars().all(|c| c.is_ascii_digit() || " -/–".contains(c)),
+                        Part::Number => tokens(s).len() <= 1 && s.chars().count() <= 40,
+                        Part::Date => dates_in(s, DateOrder::Unknown)
+                            .first()
+                            .is_some_and(|d| d.at == (0, s.len())),
+                    };
+                    if !ok {
+                        out.push(format!(
+                            "{at}: \u{201c}{s}\u{201d} is not something this program makes up"
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    out
 }
 
 /// A page to look at: the original (`images`, PNG, one a page) beside its twin, with every word
@@ -1318,6 +1404,8 @@ mod tests {
                     Err(e) => panic!("{name}: {e}"),
                 };
                 seen += 1;
+                let json = serde_json::to_string(&t).unwrap();
+                assert_eq!(check(&json, &packs), Vec::<String>::new(), "{name}");
                 let s = text(&t);
                 for l in pages.iter().flat_map(|p| &p.lines) {
                     for c in &l.cells {
@@ -1360,6 +1448,27 @@ mod tests {
             }
         }
         assert!(seen > 35, "{seen} samples");
+    }
+
+    #[test]
+    fn a_twin_changed_by_hand_is_found_out() {
+        let good = serde_json::to_string(&twin_of(&one_line(&[
+            "Account holder: Someone Real",
+            "PAN: ABCDE1234F",
+        ])))
+        .unwrap();
+        let p = packs();
+        assert!(check(&good, &p).is_empty());
+        let mut v: serde_json::Value = serde_json::from_str(&good).unwrap();
+        let cell = &mut v["pages"][0]["lines"][0]["cells"][0]["pieces"];
+        cell[1]["text"] = "Asha".into();
+        assert!(check(&v.to_string(), &p)[0].contains("Asha"));
+        v["pages"][0]["lines"][0]["cells"][0]["pieces"][1]["kind"] = "kept".into();
+        assert!(check(&v.to_string(), &p)[0].contains("marked as kept"));
+        let mut v: serde_json::Value = serde_json::from_str(&good).unwrap();
+        v["note"] = "from my bank".into();
+        assert!(check(&v.to_string(), &p)[0].contains("not a layout twin"));
+        assert!(!check("{}", &p).is_empty());
     }
 
     #[test]

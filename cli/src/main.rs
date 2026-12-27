@@ -80,9 +80,18 @@ enum Command {
     /// it beside the original first. Nothing is sent.
     Contribute {
         file: PathBuf,
+        /// What it is, when the tool can't tell: a type id from packs, such as brokerage-statement.
+        #[arg(long = "type")]
+        doc_type: Option<String>,
         /// Folder to save the twin in.
         #[arg(long, default_value = ".")]
         out: PathBuf,
+    },
+    /// Check layout twins others offer: that every word in them is a known form phrase or one
+    /// this program makes up.
+    CheckTwin {
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
     },
     /// Packs (domain knowledge): list the installed ones, or check a folder of them.
     Packs {
@@ -130,8 +139,16 @@ fn main() -> Result<()> {
         return packs_cmd(cmd);
     }
 
-    if let Command::Contribute { file, out } = cli.command {
-        return contribute(&file, &out);
+    if let Command::Contribute {
+        file,
+        doc_type,
+        out,
+    } = cli.command
+    {
+        return contribute(&file, doc_type.as_deref(), &out);
+    }
+    if let Command::CheckTwin { files } = cli.command {
+        return check_twins(&files);
     }
 
     let Some(dir) = cli.vault else {
@@ -291,7 +308,8 @@ fn main() -> Result<()> {
         Command::Passwords(_)
         | Command::Engines { .. }
         | Command::Packs { .. }
-        | Command::Contribute { .. } => {
+        | Command::Contribute { .. }
+        | Command::CheckTwin { .. } => {
             unreachable!("handled above")
         }
     }
@@ -333,7 +351,7 @@ fn show(vault: &Vault, id: &str) -> Result<()> {
 }
 
 /// Make a twin, show it beside the original, and save it only when the user says so.
-fn contribute(file: &Path, out: &Path) -> Result<()> {
+fn contribute(file: &Path, doc_type: Option<&str>, out: &Path) -> Result<()> {
     use pramanam_engine::{pdf::Pdf, twin};
     use std::io::Write;
 
@@ -343,7 +361,22 @@ fn contribute(file: &Path, out: &Path) -> Result<()> {
         bail!("this PDF is locked; save a copy without its password first");
     }
     let pages = pdf.text_pages(&bytes)?;
-    let t = twin::make(&pages, &packs(), &Default::default())?;
+    let packs = packs();
+    let mut known = pramanam_engine::read::Knowledge::default();
+    if let Some(id) = doc_type {
+        let Some(t) = packs.all().iter().find_map(|p| p.type_def(id)) else {
+            let mut ids: Vec<&str> = packs
+                .all()
+                .iter()
+                .flat_map(|p| p.types.iter().map(|t| t.id.as_str()))
+                .collect();
+            ids.sort_unstable();
+            ids.dedup();
+            bail!("no type {id:?}; the packs know: {}", ids.join(", "));
+        };
+        known.doc_type = Some(pramanam_engine::model::DocumentType::from_id(&t.id));
+    }
+    let t = twin::make(&pages, &packs, &known)?;
     let images = (0..t.pages.len())
         .map(|i| pdf.render_png(&bytes, i as u32, 1000))
         .collect::<Result<Vec<_>, _>>()?;
@@ -382,9 +415,53 @@ fn contribute(file: &Path, out: &Path) -> Result<()> {
         .suffix(".json")
         .rand_bytes(8)
         .tempfile_in(out)?;
-    serde_json::to_writer_pretty(&mut f, &t)?;
+    // One line a file, which is how Hugging Face shows a file as one row.
+    serde_json::to_writer(&mut f, &t)?;
+    writeln!(f)?;
     let (_, saved) = f.keep()?;
     println!("Saved {}. Nothing was sent.", saved.display());
+
+    println!();
+    println!("To share it, upload it to {DATASET}");
+    println!("You need a free Hugging Face account. What you upload is public straight away.");
+    print!("Open the upload page and show the file now? Type yes: ");
+    std::io::stdout().flush()?;
+    let mut answer = String::new();
+    std::io::stdin().read_line(&mut answer)?;
+    if answer.trim().eq_ignore_ascii_case("yes") {
+        let open = |args: &[&std::ffi::OsStr]| {
+            let _ = std::process::Command::new("open").args(args).status();
+        };
+        open(&["-R".as_ref(), saved.as_os_str()]);
+        open(&[format!("{DATASET}/upload/main/layouts").as_ref()]);
+        println!("Drag the file onto the page, choose to open a pull request, and submit.");
+    }
+    Ok(())
+}
+
+/// Where layout twins are collected.
+const DATASET: &str = "https://huggingface.co/datasets/bytebanyan/pramanam-layouts";
+
+fn check_twins(files: &[PathBuf]) -> Result<()> {
+    let packs = packs();
+    let mut bad = 0;
+    for f in files {
+        let json =
+            std::fs::read_to_string(f).with_context(|| format!("cannot read {}", f.display()))?;
+        let problems = pramanam_engine::twin::check(&json, &packs);
+        println!(
+            "{}  {}",
+            if problems.is_empty() { "ok " } else { "BAD" },
+            f.display()
+        );
+        for p in &problems {
+            println!("     {p}");
+        }
+        bad += usize::from(!problems.is_empty());
+    }
+    if bad > 0 {
+        bail!("{bad} of {} file(s) should not be accepted", files.len());
+    }
     Ok(())
 }
 

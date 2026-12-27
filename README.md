@@ -70,6 +70,7 @@ TY 2024  Filed Form 1040: The federal individual income tax return for the year,
 | `missing` · `totals` | What the year still needs, and sums added up in code |
 | `index` · `ask` | Build the search index, ask a question |
 | `packs` · `engines` · `passwords` | What is installed or saved |
+| `contribute` · `check-twin` | Make a layout to share, check one someone offers |
 
 The models matter: without them the tool can recognise many typed forms and their year, but it reads
 almost none of the values, and `ask` does not work.
@@ -131,6 +132,20 @@ runtime/   scripts for PDFium, llama.cpp and the macOS helpers
 samples/   made-up documents
 docs/      how packs work
 ```
+
+## Share a layout
+
+Banks and employers print things in thousands of ways. You can help the engine read yours, without sharing
+your document:
+
+```bash
+pramanam contribute statement.pdf
+```
+
+It makes a *twin*: the same layout with made-up names, numbers and dates. You check it beside your document,
+and only then choose to upload it to
+[Pramanam Layouts](https://huggingface.co/datasets/bytebanyan/pramanam-layouts), an open dataset on Hugging
+Face. The tool itself sends nothing.
 
 ## Contributing
 
