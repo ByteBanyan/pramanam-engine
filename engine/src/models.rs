@@ -493,9 +493,7 @@ impl Models {
 
     /// Whether another version of the model in the cache uses this content too.
     fn shared(&self, spec: &ModelSpec, f: &ModelFile) -> bool {
-        let Ok(blob) = fs::canonicalize(self.blob(spec, f)) else {
-            return false;
-        };
+        let blob = self.blob(spec, f);
         let own = self.snapshot(spec, f);
         fs::read_dir(self.repo(spec).join("snapshots"))
             .into_iter()
@@ -505,7 +503,7 @@ impl Models {
             .flatten()
             .flatten()
             .map(|e| e.path())
-            .any(|p| p != own && fs::canonicalize(&p).is_ok_and(|c| c == blob))
+            .any(|p| p != own && same_file(&p, &blob))
     }
 
     /// Delete what Pramanam downloaded of a model, finished or not. Files other apps put in the
@@ -526,7 +524,9 @@ impl Models {
                     continue;
                 }
                 let named = self.snapshot(spec, &f);
-                if fs::symlink_metadata(&named).is_ok_and(|m| m.is_symlink()) {
+                if fs::symlink_metadata(&named).is_ok_and(|m| m.is_symlink())
+                    || (cfg!(windows) && same_file(&named, &blob))
+                {
                     remove_if_there(&named)?;
                 }
                 remove_if_there(&blob)?;
@@ -547,6 +547,20 @@ impl Models {
         }
         Ok(())
     }
+}
+
+/// Whether both names lead to one file. On Windows the second is a hard link, which shows as the
+/// same size and the same moment of writing.
+fn same_file(a: &Path, b: &Path) -> bool {
+    let real = |p: &Path| fs::canonicalize(p).ok();
+    if real(a).is_some() && real(a) == real(b) {
+        return true;
+    }
+    let what = |p: &Path| {
+        let m = fs::metadata(p).ok()?;
+        Some((m.len(), m.modified().ok()?))
+    };
+    cfg!(windows) && what(a).is_some() && what(a) == what(b)
 }
 
 fn sha256_file(path: &Path, cancel: &AtomicBool) -> Result<String, FetchError> {
@@ -603,6 +617,8 @@ mod tests {
             snap.join(SMALL.weights.name),
         )
         .unwrap();
+        #[cfg(windows)]
+        fs::hard_link(&blob, snap.join(SMALL.weights.name)).unwrap();
     }
 
     /// What a download leaves, without the network.
@@ -643,10 +659,10 @@ mod tests {
             .join("snapshots/370f27d7550e0def9b39c1f16d3fbaa13aa67728")
             .join("small.gguf");
         assert_eq!(fs::read(&named).unwrap(), BODY);
-        assert_eq!(
-            fs::canonicalize(&named).unwrap(),
-            fs::canonicalize(repo.join("blobs").join(SMALL.weights.sha256)).unwrap()
-        );
+        assert!(same_file(
+            &named,
+            &repo.join("blobs").join(SMALL.weights.sha256)
+        ));
         assert_eq!(m.ready_paths(&SMALL).unwrap().0, named);
         assert!(m.ours(&SMALL));
         m.remove(&SMALL).unwrap();
