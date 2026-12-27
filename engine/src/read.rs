@@ -543,7 +543,7 @@ fn classify(doc: &Doc, reasons: &mut Vec<String>) -> (DocumentType, Confidence) 
             (score, r, hits)
         })
         .collect();
-    scored.sort_by(|a, b| b.0.cmp(&a.0));
+    scored.sort_by_key(|x| std::cmp::Reverse(x.0));
     let (best, rule, hits) = &scored[0];
     let second = scored.get(1).map(|s| s.0).unwrap_or(0);
     if *best < 2 {

@@ -8,8 +8,11 @@ permissions:
 jobs:
   test:
     runs-on: macos-15
+    env:
+      RUSTUP_TOOLCHAIN: "1.88.0" # the oldest Rust the README promises
     steps:
       - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.88.0 --profile minimal --component clippy,rustfmt
       - run: ./runtime/fetch-pdfium.sh
       - run: cargo fmt --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
