@@ -28,3 +28,16 @@ jobs:
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace --no-fail-fast
       - run: cargo run -p pramanam-cli -- packs check packs
+      - name: Use the tool on made-up documents, without models
+        env:
+          PRAMANAM_VAULT: ${{ runner.temp }}/vault
+        run: |
+          cargo build -q -p pramanam-cli
+          p() { ./target/debug/pramanam "$@"; }
+          p engines
+          p add samples/pdf/statement-open.pdf samples/pdf/form16-specimen.pdf samples/us/w-2.pdf
+          p read
+          p docs
+          p missing | head -5
+          test "$(p ls | wc -l)" -ge 3
+          test "$(p docs | wc -l)" -ge 3

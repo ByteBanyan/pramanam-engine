@@ -118,10 +118,12 @@ enum PasswordsCmd {
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
-    let keychain = KeychainSecrets::new(&KeychainSecrets::default_account())?;
+    // Opened only by the commands that need it: a Linux computer may have no password store.
+    let keychain = || KeychainSecrets::new(&KeychainSecrets::default_account());
 
     // Saved passwords live in the keychain, not in a vault.
     if let Command::Passwords(cmd) = cli.command {
+        let keychain = keychain()?;
         let mut s = keychain.load()?;
         match cmd {
             PasswordsCmd::Ls => s.institutions().iter().for_each(|i| println!("{i}")),
@@ -159,7 +161,7 @@ fn main() -> Result<()> {
     match cli.command {
         Command::Add { paths } => {
             let mut vault = open_or_create(&dir)?;
-            let secrets = keychain.load()?;
+            let secrets = saved_passwords();
             let report = vault.ingest(&paths, &secrets, Limits::default())?;
             print_report(&vault, &report)?;
         }
@@ -186,6 +188,7 @@ fn main() -> Result<()> {
             if vault.unlock_with_password(&hash, &password)? {
                 println!("unlocked");
                 if let Some(inst) = remember_for {
+                    let keychain = keychain()?;
                     let mut secrets = keychain.load()?;
                     secrets.save_for(&inst, &password);
                     keychain.save(&secrets)?;
@@ -199,13 +202,13 @@ fn main() -> Result<()> {
         }
         Command::Retry => {
             let mut vault = open_existing(&dir)?;
-            let secrets = keychain.load()?;
+            let secrets = keychain()?.load()?;
             let report = vault.retry_locked(&secrets)?;
             print_report(&vault, &report)?;
         }
         Command::Read => {
             let mut vault = open_existing(&dir)?;
-            let saved = keychain.load()?.institutions();
+            let saved = saved_passwords().institutions();
             let readers = readers();
             for r in vault.read_unread(&saved, &readers, &mut |_, _, _| {})? {
                 println!(
@@ -588,6 +591,16 @@ fn packs_cmd(cmd: Option<PacksCmd>) -> Result<()> {
         }
     }
     Ok(())
+}
+
+/// Saved passwords, or none where there is no password store: files can still be added and read.
+fn saved_passwords() -> pramanam_engine::secrets::Secrets {
+    KeychainSecrets::new(&KeychainSecrets::default_account())
+        .and_then(|k| k.load())
+        .unwrap_or_else(|e| {
+            eprintln!("saved passwords can't be read, so locked files stay locked: {e}");
+            Default::default()
+        })
 }
 
 /// Installed packs (problems go to stderr).

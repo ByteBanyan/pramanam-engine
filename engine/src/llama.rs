@@ -113,6 +113,9 @@ impl Running {
             let _ = w.kill();
             let _ = w.wait();
         }
+        // Closing it ends the server too.
+        #[cfg(windows)]
+        drop(self.watchdog.take());
         let _ = self.child.kill();
         let _ = self.child.wait();
     }

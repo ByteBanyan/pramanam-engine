@@ -3,7 +3,7 @@
 [![CI](https://github.com/ByteBanyan/pramanam-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/ByteBanyan/pramanam-engine/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)
-![Platform: macOS on Apple Silicon](https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-lightgrey.svg)
+![Platforms: macOS, Windows, Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 [![Runs on llama.cpp](https://img.shields.io/badge/runs%20on-llama.cpp-black.svg)](https://github.com/ggml-org/llama.cpp)
 [![Models from Hugging Face](https://img.shields.io/badge/models-Hugging%20Face-ffcc4d.svg)](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF)
 [![ByteBanyan Labs](https://img.shields.io/badge/ByteBanyan-Labs-2e7d32.svg)](https://bytebanyan.com/research/)
@@ -15,7 +15,7 @@ statements, payslips and tax forms on your own computer. It names each one, reco
 page says it, works out what is missing for the year, and answers questions with the documents behind
 every answer.
 
-It is a Rust library and a command-line tool. Early days: version 0.1, macOS on Apple Silicon only.
+It is a Rust library and a command-line tool for macOS, Windows and Linux. Early days: version 0.1.
 
 ## What it does
 
@@ -23,14 +23,20 @@ It is a Rust library and a command-line tool. Early days: version 0.1, macOS on 
 |---|---|
 | Add | PDFs, images and ZIPs are copied into a vault, a folder you choose. Originals are never changed |
 | Unlock | A password you save for a bank is tried only on that bank's files |
-| Read | The PDF's own text, or macOS Vision for scans. A model on your computer then finds the values |
+| Read | The PDF's own text, or macOS Vision for scans on a Mac. A model on your computer then finds the values |
 | Name | `Aranya Co-operative Bank · Savings ••4321 · Apr 2024` instead of `stmt_0423.pdf` |
 | Check | What a complete tax year should hold, and what you don't have |
 | Ask | Answers come only from your documents, and cite them |
 
 ## Try it
 
-You need Rust 1.88 or later, Xcode's command line tools, and about 3.6 GB for the two models.
+You need [Rust](https://rustup.rs) 1.88 or later, about 3.6 GB for the two models, and:
+
+| System | Also install |
+|---|---|
+| **macOS**, Apple silicon | Xcode's command line tools: `xcode-select --install` |
+| **Windows** 10 or 11, x64 | The C++ build tools that Rust's installer offers, and [Git for Windows](https://git-scm.com/download/win). Run every command here in **Git Bash**, which comes with it |
+| **Linux**, x64 | On Ubuntu or Debian: `sudo apt install build-essential pkg-config libdbus-1-dev curl git`. Built and tested on Ubuntu 24.04 |
 
 ```bash
 git clone https://github.com/ByteBanyan/pramanam-engine.git
@@ -38,11 +44,12 @@ cd pramanam-engine
 
 ./runtime/fetch-pdfium.sh       # reads PDFs
 ./runtime/fetch-llama.sh        # runs the models
-./runtime/build-vision.sh       # reads scans
-cargo install --path cli
+cargo install --path cli --locked
 
 pramanam engines --fetch        # downloads the models: 2.95 GB to read, 0.64 GB to search
 ```
+
+On a Mac, also run `./runtime/build-vision.sh`, which reads scans with macOS Vision.
 
 Keep the cloned folder: the tool finds its packs and runtime there. Then use the made-up samples:
 
@@ -72,6 +79,18 @@ TY 2024  Filed Form 1040: The federal individual income tax return for the year,
 | `packs` · `engines` · `passwords` | What is installed or saved |
 | `contribute` · `check-twin` | Make a layout to share, check one someone offers |
 
+### What differs by system
+
+| | macOS | Windows and Linux |
+|---|---|---|
+| Models run on | The graphics chip (Metal) | The processor. With a graphics card, try `./runtime/fetch-llama.sh --vulkan` |
+| Scans | macOS Vision gets the text, then the model reads it | The model reads the picture of the page. Its values are found, but not every word is searchable |
+| Saved passwords | Keychain | Windows Credential Manager, or the Secret Service on Linux (GNOME Keyring, KWallet) |
+
+Every change is built and tested on all three. Those tests don't run the models, which so far have been used
+only on Macs. If you try them on Windows or Linux, please
+[tell us](https://github.com/ByteBanyan/pramanam-engine/issues) how fast it was and what broke.
+
 The models matter: without them the tool can recognise many typed forms and their year, but it reads
 almost none of the values, and `ask` does not work.
 
@@ -98,7 +117,7 @@ token. Nothing below is included in this repository; you download it once.
 Nowhere. There is no account, no analytics and no server of ours. The tool uses the network only when
 you run the setup scripts (GitHub) or `engines --fetch` (Hugging Face), and sends nothing about you or your
 documents. The model server listens on your own computer only, with a
-key made for each session. Passwords stay in the macOS Keychain.
+key made for each session. Passwords stay in your system's own password store.
 
 ## How it stays honest
 
@@ -128,7 +147,7 @@ marked as drafts.
 engine/    the library: vault, reading, naming, search, Ask, packs
 cli/       the `pramanam` command
 packs/     what each country's documents are
-runtime/   scripts for PDFium, llama.cpp and the macOS helpers
+runtime/   scripts for PDFium and llama.cpp, and the macOS helpers
 samples/   made-up documents
 docs/      how packs work
 ```
